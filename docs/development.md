@@ -54,7 +54,9 @@ sh ./bb.sh self-test
 sh ./bb.sh demo
 ```
 
-`self-test` 运行离线材料、历史兼容、评分规则和模拟课程测试。`demo` 使用预设结果生成本地虚构复核稿。若还需检查反馈框与录分配对，可在具备浏览器环境的设备执行 `.\bb.cmd feedback-test` 或 `sh ./bb.sh feedback-test`。真实网页的适配范围见[验证记录](verification.md)。
+`self-test` 运行离线材料、历史兼容、评分规则和模拟课程测试。`demo` 在临时目录中跑完虚构课堂，结束时只保留终端摘要。检查 `synthetic` 为 `true`、`web` 为 `false`，以及 `totals.complete` 为 4、`totals.questions_left` 为 0。
+
+要亲自试改评语，直接打开根目录的 `批注复核示例.html`。要让当前客户端实际评阅虚构作业并保留复核稿，在全新目录按 [TRY.md](../TRY.md) 演练。若还需检查反馈框与录分配对，可在具备浏览器环境的设备执行 `.\bb.cmd feedback-test` 或 `sh ./bb.sh feedback-test`。真实网页的适配范围见[验证记录](verification.md)。
 
 ## 维护发布边界
 
