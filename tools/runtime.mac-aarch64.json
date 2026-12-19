@@ -1,0 +1,53 @@
+{
+  "platform": "mac-aarch64",
+  "packages": [
+    {
+      "name": "python",
+      "version": "3.13.18",
+      "file": "cpython-3.13.18+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+      "size": 22986874,
+      "sha256": "d48c41b0e03bb060c3a87e18b00e4b1947671fb0286fa6c9066e1637f40c82c8"
+    },
+    {
+      "name": "pymupdf",
+      "version": "1.28.0",
+      "file": "pymupdf-1.28.0-cp310-abi3-macosx_11_0_arm64.whl",
+      "url": "https://files.pythonhosted.org/packages/33/f4/23775bbda0781b61fc398cc75079a2b0e64696d8fcf93271748883e9627e/pymupdf-1.28.0-cp310-abi3-macosx_11_0_arm64.whl",
+      "size": 23828292,
+      "sha256": "4d692dcf44d3566ae96bc6f6346c6ad432274a29ba617bf7a9fe18009e24adb4"
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "file": "pillow-13.0.0-cp313-cp313-macosx_11_0_arm64.whl",
+      "url": "https://files.pythonhosted.org/packages/98/c8/ccede3dcc4f274b80fb49199eed1ef34ba05566c8b71976b9d1f111da2e3/pillow-13.0.0-cp313-cp313-macosx_11_0_arm64.whl",
+      "size": 4852187,
+      "sha256": "f11a3c1358bb3c68012a7b1f41b223c3db9f7bfde90b481df028cfe1c3363313"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.1",
+      "file": "numpy-2.5.1-cp313-cp313-macosx_11_0_arm64.whl",
+      "url": "https://files.pythonhosted.org/packages/ab/ab/ddb499fc4f8780354395face5b65c7fd107bcd6e1d667a5f07d046956f6f/numpy-2.5.1-cp313-cp313-macosx_11_0_arm64.whl",
+      "size": 11765832,
+      "sha256": "30b44a6b53a7ae63c54c089a8726e5563ed302716c5b7ccc85afade40b0e7ff6"
+    },
+    {
+      "name": "pillow-heif",
+      "version": "1.9.0",
+      "file": "pillow_heif-1.9.0-cp313-cp313-macosx_11_0_arm64.whl",
+      "url": "https://files.pythonhosted.org/packages/cf/ab/4df100913a19c97752366280a01ab432ddc383f601c5d3bce0e02d95219a/pillow_heif-1.9.0-cp313-cp313-macosx_11_0_arm64.whl",
+      "size": 4329188,
+      "sha256": "264e8b432d039b82af181d8455ac17862b48becac67094c9909b969521e6019c"
+    },
+    {
+      "name": "playwright",
+      "version": "1.62.0",
+      "file": "playwright-1.62.0-py3-none-macosx_11_0_arm64.whl",
+      "url": "https://files.pythonhosted.org/packages/af/1a/0bfbe9904350961f4dbb713f04342e40d548c5fc26c8157bd13617c81492/playwright-1.62.0-py3-none-macosx_11_0_arm64.whl",
+      "size": 42510842,
+      "sha256": "db755ab27db21a04186f1fe8169888e42356086e439b1059b923ef417f0b6034"
+    }
+  ]
+}

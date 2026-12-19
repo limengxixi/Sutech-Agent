@@ -1,0 +1,49 @@
+<svg class="art" viewBox="0 0 510 350" role="img" aria-label="示意作业纸上标有两道题的批注和九分成绩，旁边是一支铅笔" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="mathgrid" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M13 0H0V13" fill="none" stroke="#a8c8c0" stroke-width=".85"/></pattern>
+ <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#79a196"/></pattern>
+ <filter id="paperShadow" x="-38%" y="-25%" width="182%" height="161%"><feDropShadow dx="3" dy="9" stdDeviation="7" flood-color="#1c453e" flood-opacity=".15"/></filter>
+</defs>
+<path d="M54 192C46 82 149 21 270 29c100 6 201 41 185 157S333 320 199 319C93 317 58 275 54 192" fill="#d7e8db"/>
+<path d="M42 150h90v91H42zM333 42h81v92h-81z" fill="url(#dots)"/>
+<path d="M84 203C-6 208 31 300 149 306s293 35 309-46c12-59-52-59-58-27-7 32 78 46 67-35" stroke="#70998b" stroke-width="1.7" stroke-dasharray="5 6" stroke-linecap="round" fill="none"/>
+<g filter="url(#paperShadow)" transform="rotate(10 280 170)">
+ <rect x="187" y="54" width="195" height="250" rx="7" fill="#fcfdf7" stroke="#7da69a" stroke-width="1.2"/>
+ <path d="M195 63h179v233H195z" fill="url(#mathgrid)"/>
+</g>
+<g transform="rotate(-8 237 171)">
+ <rect x="131" y="30" width="227" height="282" rx="16" fill="#123f3c" filter="url(#paperShadow)"/>
+ <rect x="131" y="25" width="227" height="282" rx="15" fill="#176b5b" stroke="#124c45" stroke-width="1.8"/>
+ <rect x="137" y="31" width="215" height="269" rx="11" fill="none" stroke="#7db6a6" opacity=".55"/>
+ <path d="M150 51H341V269L321 292H150Z" fill="#a6cfc3"/>
+ <path d="M149 45H340V265L320 287H149Z" fill="#fffefa" stroke="#284e47" stroke-width="1.25"/>
+ <path d="M340 265H320V287Z" fill="#cde1dc" stroke="#284e47" stroke-linejoin="round"/>
+ <rect x="195" y="33" width="100" height="26" rx="6" fill="#153c37" opacity=".3"/>
+ <path d="M204 32h24a17 17 0 0 1 34 0h25a6 6 0 0 1 6 6v15h-96V38a6 6 0 0 1 7-6Z" fill="#f3b24b" stroke="#573b23" stroke-width="1.6"/>
+ <path d="M202 47h86" stroke="#ffdb90" stroke-width="3"/>
+ <circle cx="245" cy="31" r="5" stroke="#734e2a" stroke-width="1.3" fill="#f8f7ee"/>
+ <rect x="166" y="76" width="72" height="6" rx="2.5" fill="#234f49"/>
+ <path d="M166 91h44m7 0h22M166 110h155" stroke="#a3bcb2" stroke-linecap="round" stroke-width="2.5"/>
+ <g transform="rotate(-5 292 85)" fill="none" stroke="#df5736" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+   <ellipse cx="291" cy="83" rx="36" ry="22" stroke-width="2.1"/>
+   <path d="M278 77c-5-7-16-2-12 5 2 4 9 3 12-5l-5 15M293 71l-11 23m17-16 5-3-5 16m15-15c-8 0-10 17-5 16 6-1 11-16 5-16"/>
+ </g>
+ <rect x="166" y="123" width="80" height="58" fill="#eef5f2"/>
+ <g stroke="#275e54" fill="none" stroke-width="1.4" stroke-linecap="round"><path d="M176 127v46h64M174 130l2-3 2 3m59 41 3 2-3 2"/><path d="m181 166 52-35" stroke="#15836c" stroke-width="2.5"/></g>
+ <g fill="#176255"><circle cx="190" cy="160" r="3"/><circle cx="223" cy="138" r="3"/></g>
+ <g stroke="#69867e" stroke-linecap="round" stroke-width="3"><path d="M259 135h55m-55 12h40m-40 12h51M167 201h123m-123 12h90m-90 12h108m-108 22h120m-120 12h73"/></g>
+ <g stroke="#df5736" stroke-linecap="round" fill="none" stroke-width="3.5"><path d="m294 172 8 7q9-17 20-23m-29 58 8 6q6-13 18-21"/><path d="M240 229q24-2 38 0M185 252q26-3 50 0" stroke-width="2.2"/></g>
+</g>
+<g transform="translate(79 93) rotate(-12)" stroke="#205f51" stroke-width="3.1" stroke-linecap="round" fill="none"><path d="M0 0l-13-11M-3 14l-18-3M11-6l-4-17"/></g>
+<g transform="translate(404 82) rotate(27)" stroke-linejoin="round" stroke="#60412b" stroke-width="1.6" filter="url(#paperShadow)">
+ <rect x="-12" y="-1" width="24" height="37" rx="7" fill="#ec8265"/>
+ <path d="M-12 22H12V192L0 224l-12-32Z" fill="#ffbf4c"/>
+ <path d="M4 24h8v168l-8 5z" fill="#d6822d" stroke="none"/>
+ <path d="M-5 25v165" stroke="#ffdf89" stroke-width="4"/>
+ <path d="M-13 15h26v17h-26z" fill="#bdd8ce"/>
+ <path d="M-12 19h24m-24 8h24M5 32v157" opacity=".65"/>
+ <path d="M-12 192l7-4 5 5 6-5 6 4-12 32Z" fill="#f5d7a7"/><path d="M-4 213h8l-4 11z" fill="#24483f"/>
+</g>
+<g transform="translate(95 228) rotate(-8)" filter="url(#paperShadow)"><circle r="35" fill="#f5f3e3" stroke="#fbfaf4" stroke-width="3"/><circle r="29" fill="#246a57"/><path d="m-12 0 8 9L14-9" stroke="#f5f9e6" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>
+<path d="M425 51q1 15 15 17-15 1-16 16-1-15-16-17 15-1 17-16M468 159q0 11 11 12-11 1-12 12-1-11-12-12 11-1 13-12" fill="#e59a2b"/>
+</svg>

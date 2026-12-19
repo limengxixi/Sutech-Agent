@@ -1,0 +1,7 @@
+# Keep the byte-for-byte file checksums in tools/release.files.json across operating systems.
+* -text
+*.png binary
+*.html linguist-generated=false
+/开始使用.html linguist-generated=true
+/批注复核示例.html linguist-generated=true
+/tools/release.files.json linguist-generated=true

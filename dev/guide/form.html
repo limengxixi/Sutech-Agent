@@ -1,0 +1,89 @@
+<div id="setupFields">
+<details class="fine" id="identity"><summary>同名课程、学校网址与账号区分 <small>选填</small></summary>
+<div class="fields">
+<label>学期或班号<input id="term" maxlength="100" placeholder="例如 2026 秋 02 班" autocomplete="off"></label>
+<label>本机账号别名<input id="slot" maxlength="48" placeholder="同名教师可填 ta-a，不填账号" autocomplete="off"></label></div>
+<label>学校 Blackboard 公开入口<input type="url" id="site" maxlength="500" placeholder="https://学校官方域名/" autocomplete="off"></label>
+<small>课程名请尽量与平台一致。学期和别名用于区分本机记录。网址留空时，在独立窗口手动打开学校网站。</small>
+</details>
+</div>
+<div id="grading">
+<div class="fields">
+<label>作业范围<select id="scope"><option>本人全部待评</option><option>只改指定作业</option></select></label>
+<label>开始方式<select id="plan"><option>直接生成复核稿</option><option>先确认评分方案</option><option>先试评一批</option></select></label>
+<label id="sampleCountBox" hidden>先评几份<select id="sampleCount"><option value="2">2 份</option><option value="1">1 份</option><option value="3">3 份</option><option value="5">5 份</option><option value="10">10 份</option></select><small>先从不同项目各选一份，再轮流补齐。试评通过后接着改剩下的，不重复评。教师确认前不提交。</small></label>
+</div>
+<label id="targetBox" hidden>指定作业全名，每行一个<textarea rows="3" id="targets" maxlength="2500" placeholder="第一章课程作业&#10;实验一"></textarea><small>对照“我的作业”和“需要评分”填写。遇到同名或无法匹配的项目，先核实再下载。</small></label>
+<div class="configBlock">
+<div class="rowhead"><h3>评分规则</h3><small>可选一套范例，再改成自己的要求</small></div>
+<div class="fields">
+<label>作业类型<select id="kind"><option>按项目判断</option><option>计算与推导</option><option>实验报告</option><option>问答与论文</option><option>代码作业</option></select></label>
+<label>给分方式<select id="scale"><option>按平台满分</option><option>线性换算</option><option>限制上下限</option></select></label></div>
+<div class="example" id="scaleBox" hidden>
+<div class="triple"><label>最低百分比<input type="number" id="min" value="80" step="0.01" min="0" max="100"></label><label>最高百分比<input type="number" id="max" value="100" step="0.01" min="0" max="100"></label>
+<label>确认的零分<select id="zero"><option>保留零分</option><option>参与换算</option></select></label></div>
+<small id="scaleHelp"></small>
+</div>
+<div class="ruleLabel"><label for="rubric">评分要求（选填）</label><button class="textbtn" type="button" id="preset">填入规则范例</button></div>
+<textarea rows="3" id="rubric" maxlength="3000" placeholder="例如 每小问按方法 40%、推导 30%、结论 30% 计分。前题错误带入后题时，不重复扣同一处。"></textarea>
+<small id="ruleNote">留空时，助手依据教师题面和量表拟定评分点。缺少关键依据时会请你补充。</small>
+<details id="moreScoring" class="fine"><summary>迟交、重交、低分复核与小数位 <small id="lateSummary"></small></summary>
+<div class="fields">
+<label>逾期标记<select id="late"><option>单列复核</option><option>保留原分</option><option>按满分扣分</option></select></label>
+<label id="penaltyRow" hidden>按平台满分扣除（%）<input id="penalty" type="number" min="0.01" max="100" step="0.01" value="5"></label>
+<label>拟录分保留几位小数<select id="digits"><option value="0">整数</option><option value="1">1 位小数</option><option value="2" selected>最多 2 位小数</option></select></label>
+<label>有多次提交时<select id="attempt"><option>按平台最新计分尝试</option><option>多次尝试先单列</option></select></label>
+<label>低于满分的百分之几先留给我看<input id="low" type="number" min="0" max="100" step="0.01" placeholder="留空表示不设置"></label>
+</div>
+<label id="lateNoteBox">单列复核时的补充规则（选填）<input id="lateNote" maxlength="440" placeholder="例如 迟交 24 小时内建议扣 5%，有请假记录的先不扣。只列建议，等我确认。"></label>
+<small>先换算到平台满分并四舍五入，再按满分比例扣迟交分，最低为零。低分线按最终拟录分判断。单列的迟交默认暂不提交。缺交、材料不足、版本不明均保留空白。</small>
+</details>
+<details id="calculator" class="fine"><summary>试算一份作业 <small id="quickScore"></small></summary>
+<div class="triple"><label>内容原分（百分制）<input id="sampleRaw" type="number" min="0" max="100" step="0.01" value="60"></label><label>示例平台满分<input id="sampleTop" type="number" min="0.01" max="100000" step="0.01" value="100"></label><label>提交时间<select id="sampleLate"><option>按时</option><option>迟交</option></select></label></div>
+<p id="calculation" role="status"></p>
+<small>试算数字只用于预览，不会写入批改指令。实际满分读取各项作业的设置。</small>
+</details></div>
+<div class="configBlock">
+<div class="rowhead"><h3>给学生的批注</h3><a class="textbtn" href="#review" id="openSample" target="_blank" rel="noopener noreferrer">看一份虚构复核稿 ↗</a></div>
+<small>每份作业一条总评，可按题列出扣分点。示例可试改，不连接学校。</small>
+<div class="fields feedbackSetting"><label>学生反馈<select id="comments"><option value="关闭">关闭，只给成绩</option><option value="仅本地预览">仅本地预览，不发给学生</option><option value="随分提交">复核后随分提交</option></select></label>
+<p id="feedbackHelp"></p></div>
+<div id="commentOptions" hidden>
+<div class="triple">
+<label>哪些作业需要批注<select id="audience"><option>有扣分的作业</option><option>所有完整作业</option></select></label>
+<label>批注内容<select id="style"><option>原因与建议</option><option>扣分项与分值</option></select></label>
+<label>每份最多字数<input type="number" id="length" min="80" max="1000" value="300"></label>
+</div>
+<label>用语要求（选填）<input id="tone" maxlength="240" placeholder="例如 使用中文，先肯定有效思路，再给一个改进办法，不直接给出答案。"></label>
+<div class="example"><small>措辞示例 · 用虚构题目演示</small><p id="commentExample"></p></div>
+<small>只使用面向该生的文字。不会把教师内部备注、证据路径或其他同学的作答当作评语。找不到学生反馈框、已有评语或无法确认归属时，暂缓该份。</small>
+</div>
+</div>
+<details id="extras" class="fine"><summary>单项例外、课后讲评与补充说明 <small id="exceptSummary">例如 实验一免除误标迟交</small></summary>
+<p>同一门课里，实验报告和计算题可以采用不同规则。填写完整作业名后，仅改变需要单独设置的部分。</p>
+<div id="exceptions"></div>
+<button type="button" id="addException" class="secondary">＋ 添加一项例外</button>
+<label>其他要求（选填）<textarea rows="2" maxlength="1800" id="extra" placeholder="例如 先看课程附件中的评分表，等价方法同样给分。遇到扫描不清的公式，只把对应题目列给我。"></textarea></label>
+<label>教师课后讲评<select id="recap"><option value="按评分点">在本地复核稿里汇总常见扣分点</option><option value="关闭">不生成讲评汇总</option></select></label>
+<small>程序只统计本批已完整评阅的原始评分点，列出每项失分份数和比例。不会写进学生批注。</small>
+<small>评分区间、迟交和是否提交反馈以表单选项为准。补充说明与选项冲突时助手会先核实。</small>
+</details>
+<div class="templateBar">
+<button id="saveTemplate" class="textbtn" type="button">保存课程模板</button>
+<button id="loadTemplate" class="textbtn" type="button">载入模板</button>
+<input type="file" id="templateFile" hidden accept=".json,application/json">
+<button id="reuse" class="textbtn" type="button">换课，保留通用规则</button>
+<button id="reset" class="textbtn" type="button">全部重置</button>
+</div>
+<small id="tplMsg" role="status">模板保存在你下载的文件里。只含课程与评分设置，不含提交授权。页面不自动保存。</small>
+</div>
+<template id="exceptionRow"><div class="exception">
+<div class="rowhead"><b>单项例外</b><button type="button" class="textbtn remove">移除</button></div>
+<label>作业全名<input data-x="title" maxlength="180" placeholder="例如 实验一"></label>
+<div class="triple"><label>题型<select data-x="kind"><option>沿用</option><option>按项目判断</option><option>计算与推导</option><option>实验报告</option><option>问答与论文</option><option>代码作业</option></select></label>
+<label>迟交<select data-x="late"><option>沿用</option><option>单列复核</option><option>保留原分</option><option>日期误设</option></select></label>
+<label>学生反馈<select data-x="feedback"><option>沿用</option><option>关闭</option><option>仅本地预览</option><option>随分提交</option></select></label></div>
+<label>本项给分方式<select data-x="scale"><option value="沿用">沿用课程的给分方式</option><option>按平台满分</option><option>线性换算</option><option>限制上下限</option></select></label>
+<div class="triple itemRange" hidden><label>最低百分比<input type="number" data-x="min" min="0" max="100" step="0.01" value="80"></label><label>最高百分比<input type="number" data-x="max" min="0" max="100" step="0.01" value="100"></label><label>确认的零分<select data-x="zero"><option>保留零分</option><option>参与换算</option></select></label></div>
+<label>本项优先规则（选填）<input data-x="rule" maxlength="600" placeholder="例如 按有效工作量 80%、完成细致程度 20%，仅评价报告内容。"></label>
+</div></template>

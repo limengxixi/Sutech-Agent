@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>批改记录 · 本地复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#163539;font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{max-width:1200px;padding:30px 3.5%;margin:auto}header{padding:25px 30px;background:#103e40;color:#fff;border-radius:18px}
+h1{font-size:clamp(22px,3.3vw,32px);line-height:1.3;margin:5px 0 10px}small{font-size:13px;color:#5e7173}header small{color:#b1e1d9}
+section,details,.box{background:white;border:1px solid #dce5e2;border-radius:12px;margin:10px 0;padding:14px 18px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.box strong{display:block;font-size:28px;color:#176459;font-variant-numeric:tabular-nums}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 0}button,select,input{min-width:0;max-width:100%;border:1px solid #ccd8d4;border-radius:8px;padding:8px 12px;font:inherit;background:white;color:inherit}
+button,summary,select{cursor:pointer}button{background:#105754;color:white}button:hover{background:#087d6e}
+#count{margin-left:auto}summary{display:grid;grid-template-columns:56px 1fr 165px 110px 120px 100px;align-items:center;gap:10px}
+strong{font-size:17px}p{margin:4px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}details[open] summary{border-bottom:1px solid #e0e9e8;padding-bottom:12px;margin-bottom:10px}
+[data-issue=yes]{border-left:4px solid #aa652b}i{color:#087164;font-style:normal;font-weight:600}.warn{color:#945022}
+.answer{border-left:2px solid #bdd8d2;padding-left:14px;margin:13px 0;overflow-wrap:anywhere}.answer span{display:inline-block;padding:1px 7px;margin:4px 5px 1px 0;background:#edf5f3;border-radius:6px;font-size:13px}
+summary>*{min-width:0;overflow-wrap:anywhere}summary time{font-size:14px;font-variant-numeric:tabular-nums}summary i{white-space:nowrap}
+@media(min-width:851px){summary{grid-template-columns:52px minmax(95px,1fr) 204px 110px 108px 95px;gap:9px}}
+@media(max-width:850px){summary{grid-template-columns:50px 1fr 105px;gap:6px}summary time{grid-column:1/3;grid-row:2;font-size:12px;line-height:1.55}summary b{grid-column:3;grid-row:1;text-align:right}summary small{grid-column:3;grid-row:2;text-align:right;font-size:12px}summary i{grid-column:1/-1;grid-row:3;font-size:13px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.box{margin:4px 0}header{padding:16px}details{padding:12px}}
+@media(max-width:380px){summary{grid-template-columns:37px minmax(0,1fr) 99px}summary time{grid-column:1/-1}summary small{grid-row:3}summary i{grid-column:1/3}summary b{font-size:13px}}
+@media print{body{background:white;font-size:10pt}main{padding:0}header{background:white;color:#153d40}nav{display:none}details{break-inside:avoid}summary{grid-template-columns:36px 1fr 110px 68px 80px 65px}}
+.edit{background:#f0f7f5;padding:14px;border-radius:10px;margin:14px 0;overflow-wrap:anywhere}
+.edit label{display:inline-flex;align-items:center;gap:6px;margin:4px 20px 2px 0;cursor:pointer}
+.edit textarea{display:block;border:1px solid #b7ccc6;padding:11px;width:100%;font:inherit;border-radius:7px;resize:vertical;color:inherit}
+.edit textarea:invalid,.edit textarea.invalid{border-color:#ab5524;background:#fff8f2}
+input[type=checkbox]{width:17px;height:17px;accent-color:#105754}
+.toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#context summary{display:flex;justify-content:space-between;font-weight:650}
+#context summary::after{content:'＋'}#context details[open]>summary::after{content:'−'}
+#context h3{color:#14574f;margin:12px 0 5px;font-size:16px}
+#context p{white-space:pre-line;overflow-wrap:anywhere}
+.criterion{display:grid;grid-template-columns:minmax(80px,1fr) minmax(50px,24%) 132px;gap:10px;align-items:center;margin:8px 0}
+.criterion span{min-width:0;overflow-wrap:anywhere}
+.criterion meter{width:100%;height:18px;accent-color:#176459}
+@media(max-width:520px){.criterion{grid-template-columns:1fr 1fr}.criterion span{grid-column:1/-1}.criterion small{text-align:right}}
+button:disabled{opacity:.48;cursor:default}#editing p{font-size:14px}#editing[hidden]{display:none}
+@media print{#editing,.edit label,.edit small{display:none}}
+</style></head><body><main><header><small>BLACKBOARD　 /　LOCAL REVIEW　0.7</small><h1 id="title"></h1>
+<p>本地复核稿　·　展开查看评分点和证据位置。网页提交状态请查看执行回执。</p></header>
+<section id="demoHelp" hidden><strong>免登录演示　·　全部为虚构作业</strong><p>第 1 份展示按题扣分并换算，第 2 份满分不写评语，第 3 份的反馈仅留本地，第 4 份低分暂缓。试试修改第一份评语，或勾选“这份只交分数”。本页不会保存、导出或提交。</p></section>
+<small id="batch"></small><section id="missing" hidden class="warn"></section><div class="cards" id="stats"></div>
+<div id="context"></div>
+<nav><select id="k" aria-label="筛选项目"><option value="">全部项目</option></select><select id="state" aria-label="复核状态"><option value="">全部记录</option><option value="pending">有待评项</option><option value="skipped">已批跳过</option><option value="late">逾期单列</option><option value="changed">分值换算</option></select><input id="search" placeholder="查编号或评阅理由" aria-label="搜索"><button id="expand">展开本页</button><small id="count"></small></nav>
+<section id="editing" hidden><div class="toolbar"><strong id="feedbackSummary"></strong><button id="export" disabled>导出复核修改</button></div>
+<p id="howto"></p><small id="notice" aria-live="polite"></small></section>
+<div id="list"></div>
+<small>仅供本地教学复核。保留内容原分，未批或材料不全的分数留空。此文件可能包含评阅依据，请勿随程序分发。</small>
+</main><script type="application/json" id="data">__DATA__</script><script>
+'use strict'
+const $=x=>document.getElementById(x), data=JSON.parse($('data').textContent)
+function add(p,t,text,cls){const el=document.createElement(t);el.textContent=text;if(cls)el.className=cls;p.append(el);return el}
+$('title').textContent=data.title
+const all=data.rows
+const s=data.summary
+const changes=new Map()
+const editable=!!s.version&&!s.questions_left
+if(s.version){
+ const cfg=add($('context'),'details','')
+ add(cfg,'summary','核对各项目的评分规则与反馈范围')
+ let group
+ for(const item of Object.values(data.items)){
+   const t=item.teacher
+   if(!t)continue
+   add(cfg,'h3',item.title+'　·　满分 '+item.max)
+   const scale=t.scale+(t.scale==='按平台满分'?'':' '+t.limits.join('–')+'%，'+t.zero)
+   const late=t.late+(t.late==='按满分扣分'?' '+t.deduct+'%':'')
+   add(cfg,'p',[t.kind,scale,'保留 '+t.digits+' 位小数',late,t.attempt,t.low?'低于 '+t.low+'% 先复核':''].filter(Boolean).join(' · '))
+   add(cfg,'p',t.rule||'依据本项目教师题面与评分点。')
+   if(t.late_note)add(cfg,'p','迟交建议（不自动扣分）　'+t.late_note,'warn')
+   add(cfg,'small','学生反馈　'+[t.feedback,...(t.feedback==='关闭'?[]:[t.audience,t.style,t.length+' 字以内',t.feedback_rule])].filter(Boolean).join(' · '))
+   const recap=item.recap
+   if(!recap)continue
+   if(!group){
+     group=add($('context'),'details','')
+     add(group,'summary','课后讲评 · 常见扣分点')
+     add(group,'small','仅统计本批已完整评阅的作业。每个项目按失分份数列前五项，不计迟交和分数换算。同一份可在多项失分。')
+   }
+   add(group,'h3',item.title+'　·　已评 '+recap.n+' 份')
+   if(!recap.points.length)add(group,'p',recap.n?'这些作业的内容评分点全部达标。':'尚无完整结果。')
+   for(const x of recap.points){
+     const row=add(group,'div','','criterion')
+     add(row,'span','题 '+x.q+'　'+x.point)
+     const m=add(row,'meter','');m.max=recap.n;m.value=x.lost
+     add(row,'small',x.lost+' / '+recap.n+' 份失分　'+Math.round(x.lost*100/recap.n)+'%')
+   }
+ }
+}
+if(s.version){
+ $('editing').hidden=false
+ $('feedbackSummary').textContent='拟随分提交反馈 '+s.feedback_ready+' 份　·　本地保留 '+s.feedback_local+' 份　·　暂缓 '+s.held_codes.length+' 份'
+ $('howto').textContent=editable?'展开后可改学生反馈、暂缓个别记录或确认异常。把导出的修改文件交给当前助手，重新生成复核稿。未改动可直接复核原稿。这里只保存本地修改，不会提交成绩。':'这是部分试评结果。确认评分口径并完成其余评阅后，可逐份修改反馈。'
+ $('notice').textContent='复核版本 '+s.version.slice(0,8)+'　·　下列状态以当前稿为准。'
+ $('export').hidden=!editable||!!s.demo
+ if(s.demo){
+  $('demoHelp').hidden=false
+  $('howto').textContent='真实复核页可导出修改文件，交给助手生成新版本。此页仅供演示。'
+  $('export').disabled=true
+ }
+ for(const [v,l] of [['blocked','暂缓与待确认'],['comments','有学生反馈'],['attention','反馈待改'],['changedHere','本页有修改']])add($('state'),'option',l).value=v
+}
+function value(r,k){return changes.get(r.code)?.[k]??r[k]}
+function invalid(r){
+ if(!changes.get(r.code)?.hasOwnProperty('feedback'))return false
+ const t=value(r,'feedback').trim()
+ return !t||Array.from(t).length>r.limit
+}
+function edit(r,k,v){
+ const d=changes.get(r.code)||{}
+ if(v===r[k])delete d[k];else d[k]=v
+ if(Object.keys(d).length)changes.set(r.code,d);else changes.delete(r.code)
+ const bad=all.filter(invalid)
+ $('export').disabled=!changes.size||bad.length>0
+ $('notice').textContent=bad.length?'请修正空白或超长反馈　'+bad.map(x=>'#'+x.code).join('、'):s.demo?'已模拟修改 '+changes.size+' 份。刷新即可恢复。':'已有 '+changes.size+' 份本地修改。导出前不要刷新或关闭。导入新稿后再确认提交。'
+}
+$('export').onclick=()=>{
+ if(!editable||s.demo||!changes.size||all.some(invalid))return
+ const rows=Array.from(changes,([code,d])=>({code,...d}))
+ const link=add(document.body,'a','')
+ const addr=URL.createObjectURL(new Blob([JSON.stringify({review:s.version,rows},null,2)],{type:'application/json'}))
+ link.href=addr;link.download='bb-review-'+s.version.slice(0,8)+'.json';link.click();link.remove()
+ setTimeout(()=>URL.revokeObjectURL(addr),2000)
+ $('notice').textContent='已请求导出 '+rows.length+' 份修改。请把下载的 JSON 文件交给助手，核对新稿后再提交。'
+}
+function editor(box,r){
+ if(!r.blocked)return
+ const panel=add(box,'div','','edit')
+ if(r.blocked.length)add(panel,'p','本稿暂缓　'+r.blocked.join('、'),'warn')
+ if(r.feedback||r.feedback_issue){
+  add(panel,'b','给学习者的反馈　·　'+r.feedback_mode)
+  if(r.feedback_issue)add(panel,'p',r.feedback_issue,'warn')
+  if(editable){
+   const field=add(panel,'textarea','')
+   field.rows=3;field.value=value(r,'feedback');field.setAttribute('aria-label','#'+r.code+' 学生反馈')
+   field.placeholder='请补充扣分点、原因与改进建议，不写学生身份信息。'
+   const count=add(panel,'small','')
+   const update=()=>{count.textContent=Array.from(field.value).length+' / '+r.limit+' 字　·　改动后请一并核对分值。';field.classList.toggle('invalid',invalid(r))}
+   field.oninput=()=>{edit(r,'feedback',field.value);update()};update()
+  }else add(panel,'p',r.feedback)
+ }else add(panel,'p',r.feedback_mode==='关闭'?'学生反馈已关闭。':'本份无扣分，按设置不生成反馈。')
+ if(editable){
+  const line=add(panel,'div','')
+  for(const [k,title] of [['hold','暂缓本份'],['confirmed','已复核低分或多次尝试'],['omit','这份只交分数，评语留在本地']]){
+   if(k==='confirmed'&&!r.requires_review)continue
+   if(k==='omit'&&!r.allow_omit)continue
+   const label=add(line,'label',''),flag=add(label,'input','')
+   flag.type='checkbox';flag.checked=!!value(r,k);flag.onchange=()=>edit(r,k,flag.checked)
+   add(label,'span',title)
+  }
+ }
+ add(box,'b','教师复核依据 · 仅本地')
+}
+$('batch').textContent='批次 '+s.run+'　·　已导入 '+all.length+' / '+s.expected+' 份'
+if(Object.keys(s.unavailable).length){
+  $('missing').hidden=false
+  add($('missing'),'strong','未导入 '+s.not_imported+' 份，以下项目单列')
+  for(const [k,x] of Object.entries(s.unavailable))add($('missing'),'p',k+'　'+x.n+' 份　'+x.reason)
+}
+const skipped=r=>r.flags.includes('already_graded')
+const nSkipped=all.filter(skipped).length
+if(nSkipped)$('batch').textContent+='　·　已批跳过 '+nSkipped+' 份'
+for(const [name,val] of [['本次需评',s.expected-nSkipped],['已完成',s.complete],['待评或材料问题',s.expected-s.complete-nSkipped],['逾期单列',all.filter(r=>r.late==='review').length]]){
+  const box=add($('stats'),'div','','box');add(box,'small',name);add(box,'strong',String(val))
+}
+for(const [key,t] of Object.entries(data.items))add($('k'),'option',t.title).value=key
+let opened=false
+function render(){
+ const selected=$('k').value,status=$('state').value,q=$('search').value.toLowerCase().trim()
+ const filters={late:r=>r.late==='review',skipped,pending:r=>r.score===null&&!skipped(r),changed:r=>r.score!==null&&r.raw!==r.score,blocked:r=>r.blocked?.length,comments:r=>!!r.feedback,attention:r=>!!r.feedback_issue,changedHere:r=>changes.has(r.code)}
+ const rows=all.filter(r=>(!selected||r.k===selected)&&(!status||filters[status](r))&&(!q||('#'+r.code+' '+JSON.stringify(r.details)+' '+(value(r,'feedback')||'')).toLowerCase().includes(q)))
+ $('count').textContent=rows.length+' / '+all.length+' 份'
+ $('list').replaceChildren()
+ for(const r of rows){
+  const box=add($('list'),'details',''),item=data.items[r.k]
+  box.open=opened||(data.summary.demo&&r.code==='1')
+  if((r.score===null&&!skipped(r))||r.late==='review'||r.blocked?.length||r.feedback_issue)box.dataset.issue='yes'
+  const s=add(box,'summary','')
+  add(s,'strong','#'+r.code);add(s,'span',item.title)
+  add(s,'time',r.time)
+  if(skipped(r)){
+    add(s,'small','已有批改记录')
+    add(s,'b','已跳过')
+    add(s,'i',r.late==='review'?'逾期单列':'未重评')
+    add(box,'p','本次未重评，也不会将其他评分者的成绩填入本栏。')
+    continue
+  }
+  add(s,'small',r.raw===null?'原分待定':'原分 '+r.raw+'/'+r.maximum)
+  add(s,'b',r.score===null?'待评':'拟录 '+r.score+'/'+item.max)
+  const mark={review:'逾期单列',ignored:'日期豁免',kept:'逾期不扣',deducted:'迟交扣 '+r.penalty}[r.late]
+  add(s,'i',r.blocked?.length?'暂缓':mark|| (r.score===null?'待处理':r.feedback_issue?'反馈待改':r.feedback?r.feedback_mode:'已评'),box.dataset.issue?'warn':'')
+  if(mark)add(box,'p',mark+(r.late==='deducted'?' 分，已计入拟录成绩。':r.late==='review'?'，待决定是否提交。':'。'))
+  if(r.flags.length)add(box,'p',r.flags.join(' · '),'warn')
+  editor(box,r)
+  for(const [id,m] of Object.entries(r.details)){
+    const entry=add(box,'div','','answer')
+    add(entry,'b','题 '+id+'　')
+    if(m&&m.points)m.points.forEach((score,j)=>{const [key,max,condition]=item.questions[id][j];const el=add(entry,'span',(condition.length<=22?condition:key)+'　'+score+'/'+max);el.title=condition})
+    if(m){add(entry,'p',m.reason);add(entry,'small','依据　'+m.loc.join('、'))}else add(entry,'small','尚无评阅记录')
+  }
+ }
+}
+for(const e of ['k','state','search'])$(e).addEventListener('input',render)
+$('expand').onclick=()=>{opened=!opened;document.querySelectorAll('#list details').forEach(x=>x.open=opened);$('expand').textContent=opened?'收起本页':'展开本页'}
+render()
+</script></body></html>

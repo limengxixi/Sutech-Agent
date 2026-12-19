@@ -1,0 +1,38 @@
+{
+  "schema": "bb-draft/1",
+  "site": "example.invalid",
+  "course_id": "demo-course",
+  "term": "demo",
+  "content_id": "A1",
+  "task_version": "demo-task-v1",
+  "rubric_version": "demo-v1",
+  "sample_key": "synthetic-01",
+  "materials_complete": true,
+  "late_status": "clear",
+  "synthetic_excerpt": [
+    "a+b=3，3a+b=7。",
+    "相减得 2a=4，故 a=2，b=1。",
+    "代入 x=1 得 y=3，符合。"
+  ],
+  "marks": [
+    {
+      "id": "Q1a",
+      "points": 3,
+      "location": "样例第 1 行",
+      "reason": "两个方程均正确。"
+    },
+    {
+      "id": "Q1b",
+      "points": 5,
+      "location": "样例第 2 行",
+      "reason": "消元求解无误。"
+    },
+    {
+      "id": "Q1c",
+      "points": 1,
+      "location": "样例第 3 行及全文末尾",
+      "reason": "只检查了第一点，第二点的代回检验缺失。"
+    }
+  ],
+  "reported_raw": 9
+}

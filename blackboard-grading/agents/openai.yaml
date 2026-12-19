@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blackboard 作业批改助手 0.7"
+  short_description: "自动准备环境，按课程分批评阅并生成复核稿，仅按本批授权录入评分者成绩"
+  default_prompt: "用 $blackboard-grading 盘点当前账号负责的待评作业，与我的作业逐项匹配，先只返回项目数量和异常。"

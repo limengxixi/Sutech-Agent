@@ -1,0 +1,28 @@
+{
+  "schema": "bb-plan/4",
+  "library": "virtual-math",
+  "items": {
+    "A": {
+      "title": "习题甲",
+      "kind": "exercise",
+      "questions": [
+        {"id": "1", "anchors": ["1","第一题"], "prompt": "求经过 (1,3)、(3,7) 的直线。", "max":5,
+         "solution": "斜率为 2，由 3=2+b 得截距 1。",
+         "criteria": [{"id":"slope","max":3,"condition":"正确列式并求斜率"},{"id":"line","max":2,"condition":"写出 y=2x+1 或等价形式"}]},
+        {"id":"2","anchors":["2","第二题"], "depends_on":["1"],"prompt":"计算上述直线在 x=5 时的值，说明代入过程。","max":5,
+         "solution":"将 x=5 代入得 2×5+1=11。前错后对酌情给方法分。",
+         "criteria":[{"id":"method","max":2,"condition":"正确代入"},{"id":"result","max":3,"condition":"结果正确"}]}
+      ]
+    },
+    "B": {
+      "title":"实践乙","kind":"report","scheme":"report_80_20",
+      "templates":["blank.txt"],"focus":1400,
+      "signals":[{"headers":["s","r","y","u"],"time":"s","time_unit":"秒","reference":"r","output":"y","input":"u","label":"演示阶跃"}],
+      "questions":[
+        {"id":"R","prompt":"用测得的阶跃数据解释响应特征，记录工况及结论。","max":100,
+         "solution":"结论应能对应具体记录和测量单位，超调按阶跃方向计算。不能用程序统计直接替代评阅。",
+         "criteria":[{"id":"evidence","max":80,"group":"work","condition":"实际过程、数据和独立分析"},{"id":"care","max":20,"group":"care","condition":"图表、标注和前后一致性"}]}
+      ]
+    }
+  }
+}

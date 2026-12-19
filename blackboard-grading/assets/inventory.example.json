@@ -1,0 +1,61 @@
+{
+  "schema": "bb-inventory/1",
+  "queue": {
+    "site": "example.invalid",
+    "course_id": "demo-course",
+    "term": "demo",
+    "reported_total": 6,
+    "pages_complete": true,
+    "counting_only": true,
+    "groups": [
+      {
+        "title": "习题甲",
+        "count": 3,
+        "late": 1,
+        "due": "2026-05-07"
+      },
+      {
+        "title": "实践乙",
+        "count": 3,
+        "late": 0,
+        "due": null
+      }
+    ]
+  },
+  "catalog": {
+    "site": "example.invalid",
+    "course_id": "demo-course",
+    "term": "demo",
+    "complete": true,
+    "items": [
+      {
+        "title": "练习模板",
+        "kind": "file",
+        "content_id": "F1"
+      },
+      {
+        "title": "实践乙",
+        "kind": "assignment",
+        "content_id": "A2",
+        "files": [],
+        "instructions": "请提交报告，实验任务见另发指导书。"
+      },
+      {
+        "title": "习题甲",
+        "kind": "assignment",
+        "content_id": "A1",
+        "files": [
+          "习题甲.pdf"
+        ],
+        "instructions": "完成第 1 题。"
+      }
+    ]
+  },
+  "policy": {
+    "site": "example.invalid",
+    "course_id": "demo-course",
+    "term": "demo",
+    "default": "review_keep_raw",
+    "ignore_late": []
+  }
+}

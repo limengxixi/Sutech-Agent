@@ -1,0 +1,9 @@
+{
+  "url": "https://example.invalid/",
+  "slot":"teacher-demo",
+  "term":"演示",
+  "course":"示例课程（演示）",
+  "course_id":"demo-course",
+  "root":"courses",
+  "items":{"A":["习题甲",10],"B":["实践乙",100]}
+}

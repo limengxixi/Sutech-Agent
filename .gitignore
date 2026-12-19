@@ -1,0 +1,16 @@
+.bb-env/
+.bb-env-*/
+.bb-private/
+kit/
+share/
+.courses/
+courses/
+**/__pycache__/
+*.pyc
+*.log
+*.zip
+*.key
+*.pem
+.env
+.env.*
+.DS_Store

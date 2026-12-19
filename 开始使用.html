@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Blackboard 作业批改助手 · 教师入门 0.7</title>
+<style>:root{--ink:#173832;--green:#125e4d;--mint:#e6f1e9;--sub:#546863;--bg:#f6f5ee;--white:#fffefa;--line:#d6ded5;--accent:#efb94e}
+*{box-sizing:border-box}
+.paper-clients{display:none}
+.hero p,.sheet>p,.tip,.steps li,details p,.copybox p{text-wrap:pretty}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.8 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;word-break:normal;overflow-wrap:anywhere}
+.shell{max-width:1100px;width:calc(100% - 104px);margin:auto}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+.skip{position:absolute;top:-100px}.skip:focus{top:0;padding:5px;background:var(--white)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;transition:background .15s,border-color .15s}
+:focus-visible{outline:3px solid #208585;outline-offset:4px}
+.top,.logo,nav,.action,.row-title,.row-title>div,.tip,.copybox,.flow,footer{display:flex;align-items:center}
+.top{height:89px;gap:32px;border-bottom:1px solid var(--line)}
+.logo{margin-right:auto;white-space:nowrap;font-size:20px;font-weight:750;line-height:1.4;gap:12px;letter-spacing:-.03em}
+.logo small{font:600 12px/1.6 system-ui,sans-serif;border:1px solid #bad0c5;padding:1px 8px;color:var(--green);border-radius:20px}
+nav{gap:32px;font-size:15px;font-weight:600}
+.primary,.secondary,.downloaded{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 23px;border-radius:10px;font-weight:650;line-height:1.5;gap:12px}
+.primary{color:#fff;background:var(--green);box-shadow:0 3px 0 #094636}
+.primary:hover{background:#094636}.secondary{background:transparent;font-size:14px;border:1px solid #abbdb4;min-height:36px;padding:6px 16px;border-radius:9px}
+.secondary:hover{background:var(--mint)}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;padding:51px 0 49px;gap:14px}
+.eyebrow{font-weight:650;font-size:14px;letter-spacing:.085em;color:var(--green);display:inline-flex;align-items:center;gap:9px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#e4a323}
+h1,h2,p{margin:0}
+h1{font-size:clamp(42px,5.2vw,67px);line-height:1.17;letter-spacing:-.045em;margin:13px 0 18px;font-weight:800}
+h1 em{color:var(--green);font-style:normal}
+.lead{font-size:17px;color:#3e5952;line-height:1.85}
+.action{gap:23px;margin-top:25px;flex-wrap:wrap}
+.action .primary{padding:12px 25px;font-size:17px}
+.downloaded{color:var(--green);background:#e3efe5;font-size:15px;border:1px solid #cbddcf}
+.jump{font-weight:600;font-size:15px}.jump span{margin-left:6px}
+.note{font-size:14px;color:var(--sub);line-height:1.75;margin-top:13px}
+.art{display:block;width:100%;height:auto;transform:scale(1.02)}
+.sheet{background:var(--white);border:1px solid #dce2d9;border-radius:24px;padding:36px 42px 38px;box-shadow:0 9px 27px #19352c04}
+.row-title{gap:12px;justify-content:space-between;margin-bottom:12px}
+.sheet .row-title:not(:first-child){border-top:1px solid var(--line);margin-top:31px;padding-top:31px}
+.row-title>div{gap:15px}
+h2{font-size:clamp(21px,2.2vw,26px);letter-spacing:-.025em;line-height:1.45;font-weight:750;text-wrap:balance}
+.kicker{flex-shrink:0;display:inline-grid;place-items:center;background:var(--green);color:white;border-radius:10px;width:37px;height:37px;font:bold 16px/1.1 ui-monospace,monospace}
+.alt{background:#f2be59;color:var(--ink);font-size:20px}
+.hint{padding:2px 11px;color:var(--sub);font-size:14px;border-radius:20px;border:1px solid var(--line);white-space:nowrap}
+.sheet>p:not(.note){color:#3d5750}
+.clients,.fields,.login{display:grid;gap:12px;margin-top:20px}
+.clients{grid-template-columns:repeat(3,minmax(0,1fr))}
+.clients button{border-radius:12px;font-size:15px;font-weight:650;background:white;border:1px solid #d2dbd3;display:flex;justify-content:center;align-items:center;gap:10px;padding:13px 7px;min-height:60px;line-height:1.35}
+.clients button:hover{background:#f3f7ef;border-color:#89b1a1}
+.clients button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--green);border-color:var(--green);background:#ebf5ed;color:#104e41}
+.core{flex-shrink:0;display:grid;place-items:center;background:#1e5043;color:white;font:bold 15px/1.2 system-ui;width:26px;height:26px;border-radius:7px}
+button[data-host=dsh] .core{background:#315eae}button[data-host=claude] .core{background:#ac4d33}button[data-host=agy] .core{background:#29496d}
+.tip{align-items:flex-start;gap:10px;font-size:15px;line-height:1.7;color:var(--green);margin-top:13px}.pin{font:bold 24px/1.1 Arial}
+.fields{grid-template-columns:1.05fr 1fr;gap:20px}
+label{font-size:15px;font-weight:650}
+input,select{margin-top:7px;width:100%;display:block;padding:11px 13px;border:1px solid #b8c9c0;border-radius:9px;background:#fff;font-weight:400;font-size:16px;line-height:1.5;height:50px}
+input:disabled{background:#efefea}
+.copybox{align-items:center;gap:28px;border:1px solid #ccded3;background:#f1f7f1;border-radius:14px;padding:21px 22px;margin-top:20px;justify-content:space-between}
+.copybox p{font-size:17px;color:#173c32;line-height:1.75;user-select:text}
+.copybox small{display:block;line-height:1.6;margin-top:9px;color:#49655d;font-size:14px}
+.copybox button{flex-shrink:0;margin-bottom:3px}
+.login{grid-template-columns:.72fr 1.28fr;gap:34px;align-items:center}
+.window{background:white;border:1px solid #bdcec5;border-radius:12px;overflow:hidden;color:#30594f;font-size:15px}
+.chrome{display:flex;background:#edf2ec;padding:10px 14px;gap:5px;align-items:center}
+.chrome i{width:8px;height:8px;border-radius:50%;background:#93b6a5}.chrome i:first-child{background:#d4a54a}
+.chrome span{margin-left:7px;font-size:13px}
+.windowBody{padding:12px 17px 16px}
+.course-name{font-weight:bold;color:var(--ink);font-size:17px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin:0 0 6px}
+.menu-item,.menu-active{padding:5px 12px}.menu-active{border-radius:8px;color:var(--green);background:var(--mint);font-weight:bold;margin-left:13px}
+.steps{margin:0;padding-left:1.6em}.steps li{margin-bottom:7px;padding-left:4px}.steps li::marker{color:var(--green);font-weight:700}
+.grade{margin-top:24px}
+blockquote{border-left:3px solid #e7ac40;background:#fcf6e7;color:#5d4825;margin:18px 0 22px;padding:13px 18px;font-size:16px}
+.flow{justify-content:space-between;align-items:stretch;text-align:center;gap:8px}
+.flow div{flex:1;border:1px solid var(--line);border-radius:11px;padding:13px 7px;display:flex;flex-direction:column;justify-content:center}
+.flow div:first-child{background:var(--mint);border-color:#c1d9c8}
+.flow span{align-self:center;color:#547e71;font-size:21px}
+.flow small{color:var(--sub);font-size:14px}
+.questions{padding:45px 12px 42px}
+.questions h2{margin-bottom:20px}
+details{border-top:1px solid #cddad1;padding:16px 1px}
+summary{font-weight:650;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:space-between;gap:14px;line-height:1.6}
+summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:24px;font-weight:400;color:var(--green);line-height:1}
+details[open] summary:after{content:'−'}
+details p{color:#455a54;margin:10px 35px 0 0;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:8px 19px}.links a{text-decoration:underline;text-underline-offset:4px}
+.small-jump{display:none}
+button[data-host=workbuddy] .core{background:#265abb}
+button[data-host=doubao] .core{background:#3c6584;font-family:inherit}
+.pilot-tag{color:#704b08;background:#fff2cc;padding:2px 7px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap}
+body.testing #trial~*,body.testing #review{display:none}
+.sheet #trial .row-title{margin:28px 0 12px;border-top:1px solid var(--line);padding-top:28px}
+#trial .note a{font-weight:650;margin:0 .2em;text-decoration:underline;text-underline-offset:3px}
+.optional{margin-top:18px;padding:18px 0 0}
+.optional summary{font-size:15px}
+.optional-action{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin-top:14px}
+.optional small{color:var(--sub);font-size:14px}
+#feedback{display:grid;grid-template-columns:1.25fr 1fr;gap:38px;padding:30px 38px;background:#e5f0e7;border-radius:20px;margin:0 0 35px;align-items:center;break-inside:avoid}
+#feedback h2{margin-bottom:4px}
+.contact-copy,.privacy{min-width:0}
+.contact-copy p,.privacy p{font-size:15px;color:#354f48;text-wrap:pretty}
+.privacy{border-left:1px solid #b8cfc0;padding-left:30px}
+.privacy b{display:block;margin-bottom:3px}
+.mail-line{display:flex;align-items:center;flex-wrap:wrap;gap:7px 16px;margin:10px 0 4px}
+#email{font:650 clamp(16px,1.8vw,20px)/1.5 system-ui,sans-serif;overflow-wrap:anywhere;user-select:all;letter-spacing:-.025em;min-width:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#email:hover{color:#083b30}
+#copyEmail{border-color:#89ad99;color:var(--green);background:#fffefa}
+#copyEmail:hover{background:#f1f7f1}
+#emailStatus{color:#476359;font-size:13px;display:block}
+footer{border-top:1px solid var(--line);padding:20px 0 46px;justify-content:space-between;gap:16px;color:var(--sub);font-size:14px}
+footer a{white-space:nowrap}
+@media(max-width:950px){.shell{width:calc(100% - 64px)}.sheet{padding:30px}.clients{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1.22fr .78fr}.desktop{display:none}.top,nav{gap:20px}.logo{font-size:18px}}
+@media(max-width:760px){.shell{width:calc(100% - 40px)}.top{height:70px}nav{display:none}.hero{display:block;position:relative;padding:33px 3px 32px}.hero>div:first-child{position:relative;z-index:1}.cover{width:33%;position:absolute;right:0;top:20px;pointer-events:none}.lead{font-size:16px}.hero h1{font-size:clamp(32px,7.5vw,47px);max-width:70%;margin:10px 0 19px}.action{gap:15px;margin-top:20px}.action .primary,.downloaded{font-size:15px;padding:11px 16px}.sheet{padding:24px 20px;border-radius:18px}.login,.fields{grid-template-columns:100%}.login{gap:23px}.fields{gap:13px}.hint{display:none}.copybox{align-items:stretch;flex-direction:column;gap:15px;padding:18px}.clients{gap:9px}.clients button{font-size:14px;min-height:55px;padding:10px 6px;gap:6px}.row-title>div{gap:11px}.kicker{width:33px;height:33px;font-size:15px}.questions{padding:32px 5px}.flow{flex-direction:column;gap:4px}.flow span{transform:rotate(90deg);line-height:1}.flow div{padding:9px}.sheet .row-title:not(:first-child){margin-top:26px;padding-top:26px}.logo{gap:8px}.window{max-width:420px;width:100%;margin:auto}details p{margin-right:10px}}
+@media(max-width:520px){.cover{width:36%;top:41px;right:-4px}.core{display:none}.clients button{white-space:normal;font:600 14px/1.3 system-ui;padding:9px 5px}.sheet{padding:21px 16px}.copybox p{font-size:16px}.logo{font-size:16px;gap:6px}.logo svg{width:28px}.top{gap:10px}.secondary{font-size:13px;padding:6px 12px}.eyebrow{font-size:13px}.jump{font-size:14px}.fields select{font-size:15px}footer{font-size:12px}.login{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){.shell{width:calc(100% - 26px)}.brand{display:none}.hero h1{font-size:29px}.action{gap:12px}.downloaded,.action .primary{padding:9px 11px;font-size:14px}.sheet{padding:19px 13px}h2{font-size:20px}.row-title>div{gap:8px}.clients button{font-size:13px}.copybox{padding:13px}.chrome{padding:8px}.chrome span{font-size:12px}}
+@media(max-width:950px){
+ #feedback{gap:22px;padding:26px;grid-template-columns:1.1fr 1fr}
+ .privacy{padding-left:22px}.mail-line{gap:10px}
+}
+@media(max-width:760px){
+ .small-jump{display:inline-block;margin-right:.5em;white-space:nowrap;font-weight:600}
+ #feedback{grid-template-columns:minmax(0,1fr);padding:23px 20px;gap:15px;margin-bottom:25px}
+ .privacy{padding:14px 0 0;border-left:0;border-top:1px solid #b8cfc0}
+ .sheet #trial .row-title{padding-top:22px;margin-top:22px}
+}
+@media(max-width:520px){
+ .pilot-tag{font-size:11px;padding:2px 4px}.mail-line{margin:10px 0 6px}
+ .optional-action{align-items:stretch;flex-direction:column}
+}
+@media(max-width:380px){
+ .clients [data-host=workbuddy],.clients [data-host=doubao]{gap:4px;padding-left:2px;padding-right:2px}
+ #feedback{padding:19px 13px}#email{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+[hidden]{display:none!important}
+.paperConfig{display:none}
+#builder,#grading,#setupFields,.fields>*,.triple>*,.copybox>div{min-width:0}
+#builder>.fields,.configBlock>.fields,#grading>.fields,#authorization>.fields,.fine .fields{margin-top:14px}
+#builder label,#authorization label{display:block;min-width:0}
+#builder small,#authorization small,.fine small{display:block;font-size:14px;font-weight:400;line-height:1.65;color:#516b61;margin-top:7px}
+#builder textarea,#builder input,#builder select,#authorization input,#authorization select{color:#183f35;min-width:0;max-width:100%;font-family:inherit}
+textarea{display:block;line-height:1.7;font-size:16px;width:100%;padding:11px 14px;border:1px solid #b8c9c0;background:#fff;border-radius:9px;resize:vertical;margin:7px 0 0;font-weight:400}
+textarea::placeholder,input::placeholder{color:#71817d}
+.configBlock{margin:23px 0;padding:20px 24px;border:1px solid var(--line);border-radius:14px;background:#fafbf7}
+.rowhead,.templateBar,.ruleLabel,.actions{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;justify-content:space-between}
+.rowhead h3{font-size:20px;color:var(--green);margin:0;letter-spacing:.02em}
+.rowhead h3:before{content:'';display:inline-block;height:17px;width:4px;background:var(--accent);border-radius:2px;margin-right:10px;vertical-align:-1px}
+#builder .rowhead small{margin:0}
+.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}
+.fine{padding:15px 0 0;border-top:1px solid var(--line);margin-top:16px}
+#identity{border:0;padding:0;margin-top:11px}
+.fine summary,#previewText summary{justify-content:flex-start;gap:9px 15px;font-size:15px;font-weight:650;line-height:1.55;color:#1c5144}
+.fine summary:after,#previewText summary:after{margin-left:auto;font-size:19px}
+#builder summary small{margin:0;color:#54756b;line-height:1.4;min-width:0}
+.fine>label,#targetBox,#commentOptions>label,.exception>label,.ruleLabel{margin-top:15px}
+.ruleLabel{gap:6px}
+.textbtn{color:var(--green);background:none;font-size:14px;font-weight:650;line-height:1.6;padding:3px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a3c7ba}
+.textbtn:hover{color:#543e09;text-decoration-color:var(--accent)}
+.templateBar{justify-content:flex-start;gap:6px 23px;margin-top:21px}
+button:disabled,button:disabled:hover{cursor:default;opacity:.55}
+#builder button.primary:disabled{background:#436b5f;color:white}
+.feedbackSetting{align-items:end}
+#feedbackHelp{font-size:15px;line-height:1.7;color:#476359;margin:0 0 1px}
+.example,.exception{background:#eef4ee;border:1px solid #d9e7dd;padding:14px 18px;border-radius:11px;margin:15px 0}
+.example .triple,.example small:first-child{margin-top:0!important}
+.example p,#calculation{margin:5px 0;font-size:15px;line-height:1.7;color:#163e32}
+.exception{background:#f7f7f2}
+.error,#builder #promptStatus.error{color:#963b1e}
+#generated{scroll-margin:15px}
+#overview{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:15px}
+#overview span{display:inline-block;color:var(--green)}
+#overview span+span{padding-left:13px;border-left:1px solid #bdd3c9}
+#previewText{margin:10px 0 0;border:0;padding:4px 0}
+#prompt{white-space:pre-wrap;user-select:text;padding:15px 21px;margin:10px 0;line-height:1.8;font-size:15px;overflow-wrap:anywhere;background:#f6f6f1;border-radius:10px;color:#24463d}
+#authorization{margin:15px 0 18px}
+#authorization .agree{display:flex;gap:10px;align-items:center;font-weight:550;cursor:pointer}
+.agree input[type=checkbox]{width:18px;flex:0 0 18px;margin:0;height:18px;accent-color:var(--green)}
+#pSend{user-select:text;font-size:16px}
+@media(max-width:760px){
+ .configBlock{padding:16px;margin:16px 0}.triple{grid-template-columns:minmax(0,1fr);gap:12px}
+ .example,.exception{padding:12px 13px}.rowhead{gap:4px 12px}
+ .rowhead h3{font-size:18px}
+ #builder summary small{font-size:13px}
+ #builder summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}
+ #builder summary:after{grid-column:2;grid-row:1}
+ #builder summary small{grid-column:1;grid-row:2}
+ #builder .ruleLabel{flex-wrap:wrap}
+ #builder .templateBar{gap:8px 16px}
+ #overview{gap:6px 10px}#overview span,#overview span+span{font-size:14px;background:#e0eee4;border:0;border-radius:6px;padding:1px 7px}
+ #builder .secondary,#authorization .secondary{font-size:14px}
+}
+@page{size:A4;margin:15mm 17mm}
+@media print{
+#builder,#authorization{display:none!important}.paperConfig{display:block;font-size:10pt;line-height:1.6;margin:6pt 0}
+.paper-clients{display:block;color:#21483d;margin:10pt 0;padding:10pt 14pt;line-height:1.8;border:1px solid var(--line);border-radius:8pt}
+body{background:white;font:10.5pt/1.6 "Microsoft YaHei",sans-serif;color:#152922}
+.shell{width:100%;max-width:unset}.top{height:auto;padding-bottom:8pt;border-color:#777}
+nav,#print,.skip,.cover,.action,#package-note,.fields,.copybox button,.copybox small,.clients,.hint,.window,footer.shell,.tip,.note#package-note{display:none}
+.hero{display:block;padding:15pt 0 10pt}.hero h1{font-size:24pt;max-width:none;margin:4pt 0}.hero br{display:none}
+.lead,.copybox p,.note,.sheet p:not(.note),blockquote,details p,.flow small{font-size:10.5pt;line-height:1.6}
+.sheet,.questions{padding:10pt 0;margin:0;box-shadow:none;border:0}
+.row-title{margin-bottom:5pt}.row-title>div{gap:5pt}.kicker{background:none;color:var(--green);width:auto;height:auto}
+h2,.questions h2{font-size:15pt;line-height:1.5;margin:0}
+.sheet .row-title:not(:first-child){padding-top:11pt;margin-top:11pt}
+.login,.copybox{display:block;margin-top:6pt}.copybox{padding:10pt;border-radius:5pt}
+.steps li,.note{margin:4pt 0}.grade{break-before:page}blockquote{padding:7pt 11pt;margin:6pt 0 10pt}
+.flow{display:flex;flex-direction:row}.flow div{padding:4pt}.flow span{transform:none}.questions{padding-top:5pt}
+.grade p,.grade p:not(.note),.grade .paperConfig,.grade .note{font-size:9.8pt;line-height:1.42;margin:4pt 0}
+.grade .flow{margin:5pt 0}.grade{padding:4pt 0}
+details{padding:4pt 0;break-inside:avoid}summary{font-size:10.6pt}summary::after,.links{display:none}
+details p{font-size:9.5pt;margin:2pt 0 0;line-height:1.35}
+.package-line,.optional,#copyEmail,#emailStatus,#feedback .contact-copy p{display:none}
+.sheet #trial .row-title{padding-top:11pt;margin:11pt 0 5pt}
+.testing #help{break-before:page}
+#feedback{display:block;border-top:1px solid var(--line);border-radius:0;background:none;padding:6pt 0 0;margin:1pt 0 0}
+#feedback h2,#feedback .mail-line,#email{display:inline;font-size:11pt;margin:0 7pt 0 0}
+.privacy{border:0;padding:2pt 0 0}.privacy b{display:none}.privacy p{font-size:9pt;line-height:1.4}
+}
+</style>
+</head>
+<body>
+<a href="#go" class="skip">跳到开始步骤</a>
+<header class="shell top">
+<div class="logo"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#145c4c"/><path d="M10 9h16M10 14h8M10 20l5.5 5.5 11-11" fill="none" stroke="#f8fbeb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Blackboard<span class="brand"> 批改助手</span></span><small>v0.7</small></div>
+<nav aria-label="页内导航"><a href="#go">开始使用</a><a id="secondLink" href="#review">如何提交</a><a href="#help">常见问题</a><a href="#feedback">更新与反馈</a></nav>
+<button type="button" id="print" class="secondary">打印</button>
+</header>
+<main class="shell">
+<section class="hero">
+<div>
+<span class="eyebrow"><i></i> 教师与助教使用指南</span>
+<h1>选好课程，<br><em id="tagline">按你的规则改。</em></h1>
+<p class="lead"><span id="lineOne">填课程名，选给分方式和学生批注。</span><br class="desktop"><span id="lineTwo">页面替你写好指令，助手准备环境，你来复核。</span></p>
+<div class="action"><span class="downloaded">✓　已在安装包内</span> <a class="jump" href="#go">查看三步指引 <span>↓</span></a></div>
+<p class="note package-line"><span id="package-note">请确认已经完整解压，再打开整个项目。</span><a class="small-jump" href="#feedback">更新与反馈 ↓</a></p>
+</div>
+<div class="cover"><svg class="art" viewBox="0 0 510 350" role="img" aria-label="示意作业纸上标有两道题的批注和九分成绩，旁边是一支铅笔" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="mathgrid" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M13 0H0V13" fill="none" stroke="#a8c8c0" stroke-width=".85"/></pattern>
+ <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#79a196"/></pattern>
+ <filter id="paperShadow" x="-38%" y="-25%" width="182%" height="161%"><feDropShadow dx="3" dy="9" stdDeviation="7" flood-color="#1c453e" flood-opacity=".15"/></filter>
+</defs>
+<path d="M54 192C46 82 149 21 270 29c100 6 201 41 185 157S333 320 199 319C93 317 58 275 54 192" fill="#d7e8db"/>
+<path d="M42 150h90v91H42zM333 42h81v92h-81z" fill="url(#dots)"/>
+<path d="M84 203C-6 208 31 300 149 306s293 35 309-46c12-59-52-59-58-27-7 32 78 46 67-35" stroke="#70998b" stroke-width="1.7" stroke-dasharray="5 6" stroke-linecap="round" fill="none"/>
+<g filter="url(#paperShadow)" transform="rotate(10 280 170)">
+ <rect x="187" y="54" width="195" height="250" rx="7" fill="#fcfdf7" stroke="#7da69a" stroke-width="1.2"/>
+ <path d="M195 63h179v233H195z" fill="url(#mathgrid)"/>
+</g>
+<g transform="rotate(-8 237 171)">
+ <rect x="131" y="30" width="227" height="282" rx="16" fill="#123f3c" filter="url(#paperShadow)"/>
+ <rect x="131" y="25" width="227" height="282" rx="15" fill="#176b5b" stroke="#124c45" stroke-width="1.8"/>
+ <rect x="137" y="31" width="215" height="269" rx="11" fill="none" stroke="#7db6a6" opacity=".55"/>
+ <path d="M150 51H341V269L321 292H150Z" fill="#a6cfc3"/>
+ <path d="M149 45H340V265L320 287H149Z" fill="#fffefa" stroke="#284e47" stroke-width="1.25"/>
+ <path d="M340 265H320V287Z" fill="#cde1dc" stroke="#284e47" stroke-linejoin="round"/>
+ <rect x="195" y="33" width="100" height="26" rx="6" fill="#153c37" opacity=".3"/>
+ <path d="M204 32h24a17 17 0 0 1 34 0h25a6 6 0 0 1 6 6v15h-96V38a6 6 0 0 1 7-6Z" fill="#f3b24b" stroke="#573b23" stroke-width="1.6"/>
+ <path d="M202 47h86" stroke="#ffdb90" stroke-width="3"/>
+ <circle cx="245" cy="31" r="5" stroke="#734e2a" stroke-width="1.3" fill="#f8f7ee"/>
+ <rect x="166" y="76" width="72" height="6" rx="2.5" fill="#234f49"/>
+ <path d="M166 91h44m7 0h22M166 110h155" stroke="#a3bcb2" stroke-linecap="round" stroke-width="2.5"/>
+ <g transform="rotate(-5 292 85)" fill="none" stroke="#df5736" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+   <ellipse cx="291" cy="83" rx="36" ry="22" stroke-width="2.1"/>
+   <path d="M278 77c-5-7-16-2-12 5 2 4 9 3 12-5l-5 15M293 71l-11 23m17-16 5-3-5 16m15-15c-8 0-10 17-5 16 6-1 11-16 5-16"/>
+ </g>
+ <rect x="166" y="123" width="80" height="58" fill="#eef5f2"/>
+ <g stroke="#275e54" fill="none" stroke-width="1.4" stroke-linecap="round"><path d="M176 127v46h64M174 130l2-3 2 3m59 41 3 2-3 2"/><path d="m181 166 52-35" stroke="#15836c" stroke-width="2.5"/></g>
+ <g fill="#176255"><circle cx="190" cy="160" r="3"/><circle cx="223" cy="138" r="3"/></g>
+ <g stroke="#69867e" stroke-linecap="round" stroke-width="3"><path d="M259 135h55m-55 12h40m-40 12h51M167 201h123m-123 12h90m-90 12h108m-108 22h120m-120 12h73"/></g>
+ <g stroke="#df5736" stroke-linecap="round" fill="none" stroke-width="3.5"><path d="m294 172 8 7q9-17 20-23m-29 58 8 6q6-13 18-21"/><path d="M240 229q24-2 38 0M185 252q26-3 50 0" stroke-width="2.2"/></g>
+</g>
+<g transform="translate(79 93) rotate(-12)" stroke="#205f51" stroke-width="3.1" stroke-linecap="round" fill="none"><path d="M0 0l-13-11M-3 14l-18-3M11-6l-4-17"/></g>
+<g transform="translate(404 82) rotate(27)" stroke-linejoin="round" stroke="#60412b" stroke-width="1.6" filter="url(#paperShadow)">
+ <rect x="-12" y="-1" width="24" height="37" rx="7" fill="#ec8265"/>
+ <path d="M-12 22H12V192L0 224l-12-32Z" fill="#ffbf4c"/>
+ <path d="M4 24h8v168l-8 5z" fill="#d6822d" stroke="none"/>
+ <path d="M-5 25v165" stroke="#ffdf89" stroke-width="4"/>
+ <path d="M-13 15h26v17h-26z" fill="#bdd8ce"/>
+ <path d="M-12 19h24m-24 8h24M5 32v157" opacity=".65"/>
+ <path d="M-12 192l7-4 5 5 6-5 6 4-12 32Z" fill="#f5d7a7"/><path d="M-4 213h8l-4 11z" fill="#24483f"/>
+</g>
+<g transform="translate(95 228) rotate(-8)" filter="url(#paperShadow)"><circle r="35" fill="#f5f3e3" stroke="#fbfaf4" stroke-width="3"/><circle r="29" fill="#246a57"/><path d="m-12 0 8 9L14-9" stroke="#f5f9e6" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>
+<path d="M425 51q1 15 15 17-15 1-16 16-1-15-16-17 15-1 17-16M468 159q0 11 11 12-11 1-12 12-1-11-12-12 11-1 13-12" fill="#e59a2b"/>
+</svg>
+</div>
+</section>
+<section id="go" class="sheet">
+<div class="row-title"><div><span class="kicker">01</span><h2>用常用客户端打开文件夹</h2></div><span class="hint">任选一个即可</span></div>
+<p>完整解压通用 ZIP，找到能看见 <b>START.md</b> 的那一层。选择你的桌面客户端，登录助手账号，打开这个文件夹。</p>
+<div class="paper-clients"><p><b>Codex</b>　在桌面端打开项目，开始对话。</p><p><b>DeepSeek Harness</b>　在桌面端选择工作区，允许文件和终端工具。</p><p><b>Claude Code</b>　打开项目，或在解压目录启动 Claude Code。</p><p><b>Antigravity</b>　打开工作区，在 Agent 对话里发任务。</p><p><b>WorkBuddy / 豆包工作</b>　兼容性试用。用全新目录按 TRY.md 演练，不登录学校。</p></div>
+<div class="clients" role="group" aria-label="选择常用客户端">
+<button type="button" data-host="codex" aria-pressed="true"><span class="core">C</span>Codex</button>
+<button type="button" data-host="dsh" aria-pressed="false"><span class="core">D</span>DeepSeek Harness</button>
+<button type="button" data-host="claude" aria-pressed="false"><span class="core">C</span>Claude Code</button>
+<button type="button" data-host="agy" aria-pressed="false"><span class="core">A</span>Antigravity</button>
+<button type="button" data-host="workbuddy" aria-pressed="false"><span class="core">W</span>WorkBuddy<span class="pilot-tag">试用</span></button>
+<button type="button" data-host="doubao" aria-pressed="false"><span class="core">豆</span>豆包工作<span class="pilot-tag">试用</span></button>
+</div>
+<div class="tip" aria-live="polite"><span class="pin" aria-hidden="true">↳</span><span id="clientHelp">在 Codex 桌面端打开解压目录作为项目，在该项目里开始对话。无需另装全局技能。</span></div>
+<div id="trial" hidden>
+<div class="row-title"><div><span class="kicker">02</span><h2>用虚构作业试一下</h2></div><span class="hint">无需学校账号</span></div>
+<p>这个客户端还在验证中。请用一份全新解压的通用包，在能操作本机文件的对话里发送下面这句话。首次可能需要授权下载和运行组件。</p>
+<div class="copybox">
+<div><p id="trialText">请读取当前文件夹的 TRY.md，完成 Blackboard 本机兼容性试用。只用虚构作业，生成本地复核稿并测试模拟浏览器。不要访问学校或提交成绩。</p>
+<small id="trialStatus" role="status">无需输入课程名。试用只使用程序自带的虚构材料。</small></div>
+<button class="primary" id="copyTrial" type="button">复制试用指令</button>
+</div>
+<div class="row-title"><div><span class="kicker">03</span><h2>看两项结果</h2></div></div>
+<ol class="steps">
+<li><b>本地评阅</b>通过后，你会拿到 4 份虚构作业的复核稿，其中 1 份标为逾期。</li>
+<li><b>模拟浏览器</b>在后台运行。助手应能在下一次操作时继续访问它，读到 2 个项目及其题面。</li>
+</ol>
+<p class="note">试用到这里结束。即使两项都成功，仍需另行验证学校登录、手写作业识别和成绩录入。遇到问题可前往<a href="#feedback">更新与反馈</a>。</p>
+<details class="optional"><summary>想从客户端的技能菜单试用？</summary>
+<p id="skillHelp"></p>
+<p>这是可选的试用入口。技能包只含一份说明文件，仍需解压并授权完整通用包目录。只导入下面的小包，切勿上传用过的项目目录。</p>
+<div class="optional-action"><button type="button" class="secondary" id="getTrial">下载试用技能 ZIP</button><small role="status" id="skillStatus">已能复制上面的指令时，可跳过这一步。</small></div>
+</details>
+</div>
+<div class="row-title" id="setup"><div><span class="kicker">02</span><h2>生成本次批改指令</h2></div><span class="hint">无需自己写提示词</span></div>
+<p>只填课程全名就能用默认设置。想先看看作业名称，选“只盘点待评项目”。</p>
+<div class="paperConfig">在电子版选择全部或指定作业，填评分要求、给分区间及学生反馈方式。把生成的整段文字复制到客户端。首次建议只试评一批，先看本地稿。</div>
+<div id="builder">
+<div class="fields">
+<label>课程全名<input id="course" maxlength="180" placeholder="例如 自动控制原理（2026 秋）" autocomplete="off"></label>
+<label>这一次想做什么<select id="mode">
+<option value="grade">批改并生成本地复核稿</option><option value="inventory">只盘点待评项目</option><option value="demo">虚构课堂演练</option>
+</select></label>
+</div>
+<div id="setupFields">
+<details class="fine" id="identity"><summary>同名课程、学校网址与账号区分 <small>选填</small></summary>
+<div class="fields">
+<label>学期或班号<input id="term" maxlength="100" placeholder="例如 2026 秋 02 班" autocomplete="off"></label>
+<label>本机账号别名<input id="slot" maxlength="48" placeholder="同名教师可填 ta-a，不填账号" autocomplete="off"></label></div>
+<label>学校 Blackboard 公开入口<input type="url" id="site" maxlength="500" placeholder="https://学校官方域名/" autocomplete="off"></label>
+<small>课程名请尽量与平台一致。学期和别名用于区分本机记录。网址留空时，在独立窗口手动打开学校网站。</small>
+</details>
+</div>
+<div id="grading">
+<div class="fields">
+<label>作业范围<select id="scope"><option>本人全部待评</option><option>只改指定作业</option></select></label>
+<label>开始方式<select id="plan"><option>直接生成复核稿</option><option>先确认评分方案</option><option>先试评一批</option></select></label>
+<label id="sampleCountBox" hidden>先评几份<select id="sampleCount"><option value="2">2 份</option><option value="1">1 份</option><option value="3">3 份</option><option value="5">5 份</option><option value="10">10 份</option></select><small>先从不同项目各选一份，再轮流补齐。试评通过后接着改剩下的，不重复评。教师确认前不提交。</small></label>
+</div>
+<label id="targetBox" hidden>指定作业全名，每行一个<textarea rows="3" id="targets" maxlength="2500" placeholder="第一章课程作业&#10;实验一"></textarea><small>对照“我的作业”和“需要评分”填写。遇到同名或无法匹配的项目，先核实再下载。</small></label>
+<div class="configBlock">
+<div class="rowhead"><h3>评分规则</h3><small>可选一套范例，再改成自己的要求</small></div>
+<div class="fields">
+<label>作业类型<select id="kind"><option>按项目判断</option><option>计算与推导</option><option>实验报告</option><option>问答与论文</option><option>代码作业</option></select></label>
+<label>给分方式<select id="scale"><option>按平台满分</option><option>线性换算</option><option>限制上下限</option></select></label></div>
+<div class="example" id="scaleBox" hidden>
+<div class="triple"><label>最低百分比<input type="number" id="min" value="80" step="0.01" min="0" max="100"></label><label>最高百分比<input type="number" id="max" value="100" step="0.01" min="0" max="100"></label>
+<label>确认的零分<select id="zero"><option>保留零分</option><option>参与换算</option></select></label></div>
+<small id="scaleHelp"></small>
+</div>
+<div class="ruleLabel"><label for="rubric">评分要求（选填）</label><button class="textbtn" type="button" id="preset">填入规则范例</button></div>
+<textarea rows="3" id="rubric" maxlength="3000" placeholder="例如 每小问按方法 40%、推导 30%、结论 30% 计分。前题错误带入后题时，不重复扣同一处。"></textarea>
+<small id="ruleNote">留空时，助手依据教师题面和量表拟定评分点。缺少关键依据时会请你补充。</small>
+<details id="moreScoring" class="fine"><summary>迟交、重交、低分复核与小数位 <small id="lateSummary"></small></summary>
+<div class="fields">
+<label>逾期标记<select id="late"><option>单列复核</option><option>保留原分</option><option>按满分扣分</option></select></label>
+<label id="penaltyRow" hidden>按平台满分扣除（%）<input id="penalty" type="number" min="0.01" max="100" step="0.01" value="5"></label>
+<label>拟录分保留几位小数<select id="digits"><option value="0">整数</option><option value="1">1 位小数</option><option value="2" selected>最多 2 位小数</option></select></label>
+<label>有多次提交时<select id="attempt"><option>按平台最新计分尝试</option><option>多次尝试先单列</option></select></label>
+<label>低于满分的百分之几先留给我看<input id="low" type="number" min="0" max="100" step="0.01" placeholder="留空表示不设置"></label>
+</div>
+<label id="lateNoteBox">单列复核时的补充规则（选填）<input id="lateNote" maxlength="440" placeholder="例如 迟交 24 小时内建议扣 5%，有请假记录的先不扣。只列建议，等我确认。"></label>
+<small>先换算到平台满分并四舍五入，再按满分比例扣迟交分，最低为零。低分线按最终拟录分判断。单列的迟交默认暂不提交。缺交、材料不足、版本不明均保留空白。</small>
+</details>
+<details id="calculator" class="fine"><summary>试算一份作业 <small id="quickScore"></small></summary>
+<div class="triple"><label>内容原分（百分制）<input id="sampleRaw" type="number" min="0" max="100" step="0.01" value="60"></label><label>示例平台满分<input id="sampleTop" type="number" min="0.01" max="100000" step="0.01" value="100"></label><label>提交时间<select id="sampleLate"><option>按时</option><option>迟交</option></select></label></div>
+<p id="calculation" role="status"></p>
+<small>试算数字只用于预览，不会写入批改指令。实际满分读取各项作业的设置。</small>
+</details></div>
+<div class="configBlock">
+<div class="rowhead"><h3>给学生的批注</h3><a class="textbtn" href="#review" id="openSample" target="_blank" rel="noopener noreferrer">看一份虚构复核稿 ↗</a></div>
+<small>每份作业一条总评，可按题列出扣分点。示例可试改，不连接学校。</small>
+<div class="fields feedbackSetting"><label>学生反馈<select id="comments"><option value="关闭">关闭，只给成绩</option><option value="仅本地预览">仅本地预览，不发给学生</option><option value="随分提交">复核后随分提交</option></select></label>
+<p id="feedbackHelp"></p></div>
+<div id="commentOptions" hidden>
+<div class="triple">
+<label>哪些作业需要批注<select id="audience"><option>有扣分的作业</option><option>所有完整作业</option></select></label>
+<label>批注内容<select id="style"><option>原因与建议</option><option>扣分项与分值</option></select></label>
+<label>每份最多字数<input type="number" id="length" min="80" max="1000" value="300"></label>
+</div>
+<label>用语要求（选填）<input id="tone" maxlength="240" placeholder="例如 使用中文，先肯定有效思路，再给一个改进办法，不直接给出答案。"></label>
+<div class="example"><small>措辞示例 · 用虚构题目演示</small><p id="commentExample"></p></div>
+<small>只使用面向该生的文字。不会把教师内部备注、证据路径或其他同学的作答当作评语。找不到学生反馈框、已有评语或无法确认归属时，暂缓该份。</small>
+</div>
+</div>
+<details id="extras" class="fine"><summary>单项例外、课后讲评与补充说明 <small id="exceptSummary">例如 实验一免除误标迟交</small></summary>
+<p>同一门课里，实验报告和计算题可以采用不同规则。填写完整作业名后，仅改变需要单独设置的部分。</p>
+<div id="exceptions"></div>
+<button type="button" id="addException" class="secondary">＋ 添加一项例外</button>
+<label>其他要求（选填）<textarea rows="2" maxlength="1800" id="extra" placeholder="例如 先看课程附件中的评分表，等价方法同样给分。遇到扫描不清的公式，只把对应题目列给我。"></textarea></label>
+<label>教师课后讲评<select id="recap"><option value="按评分点">在本地复核稿里汇总常见扣分点</option><option value="关闭">不生成讲评汇总</option></select></label>
+<small>程序只统计本批已完整评阅的原始评分点，列出每项失分份数和比例。不会写进学生批注。</small>
+<small>评分区间、迟交和是否提交反馈以表单选项为准。补充说明与选项冲突时助手会先核实。</small>
+</details>
+<div class="templateBar">
+<button id="saveTemplate" class="textbtn" type="button">保存课程模板</button>
+<button id="loadTemplate" class="textbtn" type="button">载入模板</button>
+<input type="file" id="templateFile" hidden accept=".json,application/json">
+<button id="reuse" class="textbtn" type="button">换课，保留通用规则</button>
+<button id="reset" class="textbtn" type="button">全部重置</button>
+</div>
+<small id="tplMsg" role="status">模板保存在你下载的文件里。只含课程与评分设置，不含提交授权。页面不自动保存。</small>
+</div>
+<template id="exceptionRow"><div class="exception">
+<div class="rowhead"><b>单项例外</b><button type="button" class="textbtn remove">移除</button></div>
+<label>作业全名<input data-x="title" maxlength="180" placeholder="例如 实验一"></label>
+<div class="triple"><label>题型<select data-x="kind"><option>沿用</option><option>按项目判断</option><option>计算与推导</option><option>实验报告</option><option>问答与论文</option><option>代码作业</option></select></label>
+<label>迟交<select data-x="late"><option>沿用</option><option>单列复核</option><option>保留原分</option><option>日期误设</option></select></label>
+<label>学生反馈<select data-x="feedback"><option>沿用</option><option>关闭</option><option>仅本地预览</option><option>随分提交</option></select></label></div>
+<label>本项给分方式<select data-x="scale"><option value="沿用">沿用课程的给分方式</option><option>按平台满分</option><option>线性换算</option><option>限制上下限</option></select></label>
+<div class="triple itemRange" hidden><label>最低百分比<input type="number" data-x="min" min="0" max="100" step="0.01" value="80"></label><label>最高百分比<input type="number" data-x="max" min="0" max="100" step="0.01" value="100"></label><label>确认的零分<select data-x="zero"><option>保留零分</option><option>参与换算</option></select></label></div>
+<label>本项优先规则（选填）<input data-x="rule" maxlength="600" placeholder="例如 按有效工作量 80%、完成细致程度 20%，仅评价报告内容。"></label>
+</div></template>
+
+<div class="copybox" id="generated">
+<div><b id="overview">第一步只生成本地稿</b><small id="promptStatus" role="status">请先填写课程名称。</small></div>
+<button class="primary" id="copy" type="button" disabled>复制批改指令</button></div>
+<details id="previewText"><summary>展开查看生成的完整指令</summary><p id="prompt"></p></details>
+<p class="note">将整段文字发到上面所选客户端的项目对话。表单只在本页生成文字，不会连接学校。请勿填写密码、学生姓名或学号。</p>
+</div>
+<div class="row-title"><div><span class="kicker">03</span><h2>在新窗口登录学校账号</h2></div></div>
+<div class="login">
+<div class="window" aria-label="示意窗口，不是实际登录界面">
+<div class="chrome"><i></i><i></i><i></i><span>学校 Blackboard · 示意图</span></div>
+<div class="windowBody"><div class="course-name" id="picCourse">本学期课程</div><div class="menu-item">我的作业</div><div class="menu-item">评分中心　⌄</div><div class="menu-active">✓　需要评分</div></div>
+</div>
+<div>
+<ol class="steps">
+<li>首次按客户端提示允许本项目必要的运行、文件和下载操作，等待助手自动准备环境。</li>
+<li>在弹出的独立窗口打开学校官网，核对域名后本人登录并完成验证，进入目标课程。</li>
+<li>保持窗口打开，按提示回复“已登录”。在复核稿里查看评分依据、逾期和待处理项。</li>
+</ol>
+<p class="note">不发送密码、Cookie 或验证码。临时窗口与日常浏览器的登录状态相互独立。</p>
+</div>
+</div>
+</section>
+<section id="review" class="sheet grade">
+<div class="row-title"><div><span class="kicker alt">✓</span><h2>我确认后，在哪里提交成绩？</h2></div></div>
+<p>打开助手给出的复核页，点开一份作业，核对原分、拟录分和给学生的文字。需要调整时，修改评语或勾选“暂缓本份”，点“导出复核修改”，把下载的文件交给同一对话，等新稿生成后再看一遍。没有改动可直接用原稿。</p>
+<div id="authorization">
+<p class="note" id="omitTip" hidden>如果只想取消个别评语，请在复核页勾选“这份只交分数”。若想取消本批所有评语，告诉助手“这批改为只交分数，评语全留本地，先给我新稿”。请按新稿确认。</p>
+<label id="authModeBox" hidden>实际复核稿的反馈安排<select id="authMode"><option value="asReviewed">仅提交复核稿中允许随分提交的批注</option><option value="withdraw">已收到全部评语转为本地的新稿，只交分数</option></select></label>
+<div class="fields"><label id="lateAuth">单列复核的迟交作业<select id="lateAction"><option value="skip">先留空，只交其他已确认成绩</option><option value="include">已核实，按稿中原分一并提交</option></select></label>
+<label>复核稿上的版本号（选填）<input id="reviewId" maxlength="8" autocomplete="off" placeholder="例如 6f3a9bc0"></label></div>
+<blockquote id="pSend"></blockquote>
+<div class="actions"><label class="agree"><input id="approve" type="checkbox">我已核对本批成绩和拟提交的反馈</label><button class="secondary" id="copySend" disabled>复制提交指令</button></div>
+<small id="sendStatus" role="status">仅在完成复核后，将这段话发到同一对话。</small>
+</div>
+<p class="paperConfig">只在确认本批复核稿后，回到同一对话明确授权提交委派评分者成绩。学生反馈须另行写明。默认不操作核对或最终成绩。</p>
+<div class="flow" aria-label="成绩操作范围"><div><b>本地复核稿</b><small>默认到这里</small></div><span>→</span><div><b>评分者成绩</b><small>仅按本批授权提交</small></div><span>‖</span><div><b>核对与最终发布</b><small>由课程负责人另行处理</small></div></div>
+<p class="note">同一尝试已批过就跳过，不重复补写评语。没有委派评分入口的课程只保留本地稿。反馈写在“给学习者的反馈”，不写教师备注。学生何时能看到，还取决于最终核对人和课程设置。<a href="https://help.anthology.com/blackboard/instructor/en/original-course-view/assignments/grade-assignments/delegated-grading.html" target="_blank" rel="noreferrer">查看 Blackboard 委派评分说明 ↗</a></p>
+</section>
+<section id="help" class="questions">
+<h2>开始前，你可能还想知道</h2>
+<details open><summary>所有客户端和课程都可以直接用吗？</summary><p>助手需要能在本机读写文件、执行命令并保持独立窗口。WorkBuddy 和豆包工作先用虚构作业试用。普通网页版聊天不能单独运行。学校端面向 Blackboard Learn Original 中文教师端，应能看到“我的作业”“需要评分”和“完整成绩中心”。Ultra、其他平台和深度定制页面需要单独适配。</p></details>
+<details><summary>我需要装 Python、Node 或另配 API 密钥吗？</summary><p>助手会在项目内自动准备依赖，不改系统环境变量。首次 Windows x64 下载约 96 MB，后续复用缓存。优先使用本机 Chrome 或 Edge。如缺少浏览器，可能还要下载专用浏览器。macOS 和 Linux 有独立启动入口。客户端本身仍需可用账号、模型和相应额度。整个流程不要求再购买或登录另一家助手。</p></details>
+<details><summary>为什么助手看不到我已经登录的标签页？</summary><p>通用模式用独立窗口，不能继承普通浏览器里的登录。如果助手没启动，确认你打开的是包含 START.md 的整个文件夹，再说“请读 START.md，自动准备环境并继续”。若学校或单位不允许下载和运行相关程序，请联系管理员，或先在允许的环境演练。</p></details>
+<details><summary>怎么换老师、换班，或给同事一份？</summary><p>先说“结束当前批次并关闭临时窗口”。同一教师可继续给出另一门课的全名。换教师时各自解压原始包到不同用户目录，登录自己的账号，重新确认本班评分要求。转发原始 ZIP，别转发用过的目录。如果原包已丢失，可以让助手生成干净分享包。</p></details>
+<details><summary>学生材料会发到哪里？</summary><p>解析、缓存和复核稿在本机。当前客户端的模型会看到评阅所需的文字片段或图片，手写页等可能含有个人信息。使用前确认学校允许该处理方式。不要把学生名单、成绩文件或个人工作目录放进分享包。无法辨认的作答会单列复核。</p></details>
+<details><summary>哪些部分已经实际验证？</summary><p>Windows x64 上用虚构作业验证表单、评分和模拟提交。学校评分页只读核对过学生反馈入口，未对真实学生试写。Ubuntu x86-64（WSL）测过安装和本地回放。macOS、ARM、WorkBuddy 和豆包工作尚未实测。试用见 TRY.md，常规课程流程见 START.md。</p>
+<p class="links"><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noreferrer">Codex</a><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.zh.md" target="_blank" rel="noreferrer">DeepSeek Harness</a><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noreferrer">Claude Code</a><a href="https://antigravity.google/docs/customization-discovery/" target="_blank" rel="noreferrer">Antigravity</a><a href="https://wb.tencentbuddy.com/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Project" target="_blank" rel="noreferrer">WorkBuddy</a><a href="https://www.feishu.cn/content/article/7677519271848610746" target="_blank" rel="noreferrer">豆包工作</a></p></details>
+</section>
+<section id="feedback" aria-labelledby="feedbackTitle">
+<div class="contact-copy"><h2 id="feedbackTitle">更新与反馈</h2>
+<p>想获取新版、反馈问题或提出建议，欢迎来信。</p>
+<div class="mail-line"><a id="email" href="mailto:limeng1140310807@outlook.com?subject=Blackboard%20v0.7%20%E6%9B%B4%E6%96%B0%E4%B8%8E%E5%8F%8D%E9%A6%88">limeng1140310807@outlook.com</a>
+<button class="secondary" type="button" id="copyEmail">复制邮箱</button></div>
+<small role="status" id="emailStatus">点邮箱可打开邮件应用，也可以复制地址。</small></div>
+<div class="privacy"><b>反馈问题时</b><p>请注明助手版本、所用客户端、操作系统和出错步骤。请勿发送学生姓名、学号、成绩、作业原件或登录信息。</p></div>
+</section>
+</main>
+<footer class="shell"><span>Blackboard 教师批改助手　·　v0.7　·　2026 年 12 月 18 日更新</span><a href="#go">返回步骤 ↑</a></footer>
+<script type="application/octet-stream" id="trialArchive">UEsDBBQAAAAIAABIkl0WzEgqRAIAACgDAAAIAAAAU0tJTEwubWRdkkl22kAQhvecQs9Z4wN45xzB8SY7wPi98OIhD/sAzEggIzlMAcsDNpNxEMTGTEJwGHdVt1a5QkoRIXnZ0ai6ur7vL7/f7zsJHh/uSKGj4MHn0GkwGvafRyPBI1/48OwgGvlyHjk92ZG2wC6KWBymsmjH8TUvBmU0vqMxF0kb9LZY6aKhSu83PSRmG2xaR2WGpRnkHlHJv9H1eB3Me5Qn/GkA6QWYM4x1qBUvdVGu4KLEraSo1fEmJQZLuEtgdczsFX19iyVA63mVPxcqm15AM8X1DDduwbyhYt7Nux1knVuPVLzl8xOY792/E3nz/veszwdG1wNDNQtmnddTkO5iZSg6D1DI8ysT7DKb9lFZgjwEXeXzDtVIgf29j9vH4QBRBT7s7+7t/zmEQtsH9FOCr6rkHs4+0d8JVJXNFQmVDtmC2RhzLbjMEYFTS3OriDeGBwqDBaRbbJ7BXIwEU1t8bqChYEHG66TTmNFYWMkyawzNGUkiJWIwWWMoRVjEmFXAco2ObJoj907jVRQmoFVcPFPF8siJ1Qkf1LRHSO+SVMrWhZSfyC7qBh/db9QK83Gd/7JIs8Glzawm3SKBWs8LSaxqzLKpHOaayPZg2qbXvDjxWsdKjco5bU//Xpgrp2p64UG/jXcNQnQX60eC16zf48TFwKJ5YfJM3H8D1nQ2b4KcwfLQtVq9w5eyt3zreCctSE9IyVqtVnW+WdhvOb2mtzcutPYAzREWurRwzHrAq5XXgRp6S+EaknW4eHEzub51KX8BUEsBAhQDFAAAAAgAAEiSXRbMSCpEAgAAKAMAAAgAAAAAAAAAAAAAAKSBAAAAAFNLSUxMLm1kUEsFBgAAAAABAAEANgAAAGoCAAAAAA==</script><script type="application/octet-stream" id="exampleData">PCFkb2N0eXBlIGh0bWw+DQo8aHRtbCBsYW5nPSJ6aC1DTiI+PGhlYWQ+PG1ldGEgY2hhcnNldD0idXRmLTgiPjxtZXRhIG5hbWU9InZpZXdwb3J0IiBjb250ZW50PSJ3aWR0aD1kZXZpY2Utd2lkdGgsaW5pdGlhbC1zY2FsZT0xIj48dGl0bGU+5om55pS56K6w5b2VIMK3IOacrOWcsOWkjeaguDwvdGl0bGU+DQo8c3R5bGU+DQoqe2JveC1zaXppbmc6Ym9yZGVyLWJveH1ib2R5e21hcmdpbjowO2JhY2tncm91bmQ6I2Y0ZjZmNTtjb2xvcjojMTYzNTM5O2ZvbnQ6MTVweC8xLjY1ICJNaWNyb3NvZnQgWWFIZWkgVUkiLCJQaW5nRmFuZyBTQyIsc2Fucy1zZXJpZn0NCm1haW57bWF4LXdpZHRoOjEyMDBweDtwYWRkaW5nOjMwcHggMy41JTttYXJnaW46YXV0b31oZWFkZXJ7cGFkZGluZzoyNXB4IDMwcHg7YmFja2dyb3VuZDojMTAzZTQwO2NvbG9yOiNmZmY7Ym9yZGVyLXJhZGl1czoxOHB4fQ0KaDF7Zm9udC1zaXplOmNsYW1wKDIycHgsMy4zdncsMzJweCk7bGluZS1oZWlnaHQ6MS4zO21hcmdpbjo1cHggMCAxMHB4fXNtYWxse2ZvbnQtc2l6ZToxM3B4O2NvbG9yOiM1ZTcxNzN9aGVhZGVyIHNtYWxse2NvbG9yOiNiMWUxZDl9DQpzZWN0aW9uLGRldGFpbHMsLmJveHtiYWNrZ3JvdW5kOndoaXRlO2JvcmRlcjoxcHggc29saWQgI2RjZTVlMjtib3JkZXItcmFkaXVzOjEycHg7bWFyZ2luOjEwcHggMDtwYWRkaW5nOjE0cHggMThweH0NCi5jYXJkc3tkaXNwbGF5OmdyaWQ7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOnJlcGVhdCg0LG1pbm1heCgwLDFmcikpO2dhcDoxMHB4fS5ib3ggc3Ryb25ne2Rpc3BsYXk6YmxvY2s7Zm9udC1zaXplOjI4cHg7Y29sb3I6IzE3NjQ1OTtmb250LXZhcmlhbnQtbnVtZXJpYzp0YWJ1bGFyLW51bXN9DQpuYXZ7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtmbGV4LXdyYXA6d3JhcDtnYXA6OHB4O3BhZGRpbmc6OHB4IDB9YnV0dG9uLHNlbGVjdCxpbnB1dHttaW4td2lkdGg6MDttYXgtd2lkdGg6MTAwJTtib3JkZXI6MXB4IHNvbGlkICNjY2Q4ZDQ7Ym9yZGVyLXJhZGl1czo4cHg7cGFkZGluZzo4cHggMTJweDtmb250OmluaGVyaXQ7YmFja2dyb3VuZDp3aGl0ZTtjb2xvcjppbmhlcml0fQ0KYnV0dG9uLHN1bW1hcnksc2VsZWN0e2N1cnNvcjpwb2ludGVyfWJ1dHRvbntiYWNrZ3JvdW5kOiMxMDU3NTQ7Y29sb3I6d2hpdGV9YnV0dG9uOmhvdmVye2JhY2tncm91bmQ6IzA4N2Q2ZX0NCiNjb3VudHttYXJnaW4tbGVmdDphdXRvfXN1bW1hcnl7ZGlzcGxheTpncmlkO2dyaWQtdGVtcGxhdGUtY29sdW1uczo1NnB4IDFmciAxNjVweCAxMTBweCAxMjBweCAxMDBweDthbGlnbi1pdGVtczpjZW50ZXI7Z2FwOjEwcHh9DQpzdHJvbmd7Zm9udC1zaXplOjE3cHh9cHttYXJnaW46NHB4IDB9cHJle3doaXRlLXNwYWNlOnByZS13cmFwO292ZXJmbG93LXdyYXA6YW55d2hlcmV9ZGV0YWlsc1tvcGVuXSBzdW1tYXJ5e2JvcmRlci1ib3R0b206MXB4IHNvbGlkICNlMGU5ZTg7cGFkZGluZy1ib3R0b206MTJweDttYXJnaW4tYm90dG9tOjEwcHh9DQpbZGF0YS1pc3N1ZT15ZXNde2JvcmRlci1sZWZ0OjRweCBzb2xpZCAjYWE2NTJifWl7Y29sb3I6IzA4NzE2NDtmb250LXN0eWxlOm5vcm1hbDtmb250LXdlaWdodDo2MDB9Lndhcm57Y29sb3I6Izk0NTAyMn0NCi5hbnN3ZXJ7Ym9yZGVyLWxlZnQ6MnB4IHNvbGlkICNiZGQ4ZDI7cGFkZGluZy1sZWZ0OjE0cHg7bWFyZ2luOjEzcHggMDtvdmVyZmxvdy13cmFwOmFueXdoZXJlfS5hbnN3ZXIgc3BhbntkaXNwbGF5OmlubGluZS1ibG9jaztwYWRkaW5nOjFweCA3cHg7bWFyZ2luOjRweCA1cHggMXB4IDA7YmFja2dyb3VuZDojZWRmNWYzO2JvcmRlci1yYWRpdXM6NnB4O2ZvbnQtc2l6ZToxM3B4fQ0Kc3VtbWFyeT4qe21pbi13aWR0aDowO292ZXJmbG93LXdyYXA6YW55d2hlcmV9c3VtbWFyeSB0aW1le2ZvbnQtc2l6ZToxNHB4O2ZvbnQtdmFyaWFudC1udW1lcmljOnRhYnVsYXItbnVtc31zdW1tYXJ5IGl7d2hpdGUtc3BhY2U6bm93cmFwfQ0KQG1lZGlhKG1pbi13aWR0aDo4NTFweCl7c3VtbWFyeXtncmlkLXRlbXBsYXRlLWNvbHVtbnM6NTJweCBtaW5tYXgoOTVweCwxZnIpIDIwNHB4IDExMHB4IDEwOHB4IDk1cHg7Z2FwOjlweH19DQpAbWVkaWEobWF4LXdpZHRoOjg1MHB4KXtzdW1tYXJ5e2dyaWQtdGVtcGxhdGUtY29sdW1uczo1MHB4IDFmciAxMDVweDtnYXA6NnB4fXN1bW1hcnkgdGltZXtncmlkLWNvbHVtbjoxLzM7Z3JpZC1yb3c6Mjtmb250LXNpemU6MTJweDtsaW5lLWhlaWdodDoxLjU1fXN1bW1hcnkgYntncmlkLWNvbHVtbjozO2dyaWQtcm93OjE7dGV4dC1hbGlnbjpyaWdodH1zdW1tYXJ5IHNtYWxse2dyaWQtY29sdW1uOjM7Z3JpZC1yb3c6Mjt0ZXh0LWFsaWduOnJpZ2h0O2ZvbnQtc2l6ZToxMnB4fXN1bW1hcnkgaXtncmlkLWNvbHVtbjoxLy0xO2dyaWQtcm93OjM7Zm9udC1zaXplOjEzcHh9LmNhcmRze2dyaWQtdGVtcGxhdGUtY29sdW1uczpyZXBlYXQoMixtaW5tYXgoMCwxZnIpKTtnYXA6NXB4fS5ib3h7bWFyZ2luOjRweCAwfWhlYWRlcntwYWRkaW5nOjE2cHh9ZGV0YWlsc3twYWRkaW5nOjEycHh9fQ0KQG1lZGlhKG1heC13aWR0aDozODBweCl7c3VtbWFyeXtncmlkLXRlbXBsYXRlLWNvbHVtbnM6MzdweCBtaW5tYXgoMCwxZnIpIDk5cHh9c3VtbWFyeSB0aW1le2dyaWQtY29sdW1uOjEvLTF9c3VtbWFyeSBzbWFsbHtncmlkLXJvdzozfXN1bW1hcnkgaXtncmlkLWNvbHVtbjoxLzN9c3VtbWFyeSBie2ZvbnQtc2l6ZToxM3B4fX0NCkBtZWRpYSBwcmludHtib2R5e2JhY2tncm91bmQ6d2hpdGU7Zm9udC1zaXplOjEwcHR9bWFpbntwYWRkaW5nOjB9aGVhZGVye2JhY2tncm91bmQ6d2hpdGU7Y29sb3I6IzE1M2Q0MH1uYXZ7ZGlzcGxheTpub25lfWRldGFpbHN7YnJlYWstaW5zaWRlOmF2b2lkfXN1bW1hcnl7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOjM2cHggMWZyIDExMHB4IDY4cHggODBweCA2NXB4fX0NCi5lZGl0e2JhY2tncm91bmQ6I2YwZjdmNTtwYWRkaW5nOjE0cHg7Ym9yZGVyLXJhZGl1czoxMHB4O21hcmdpbjoxNHB4IDA7b3ZlcmZsb3ctd3JhcDphbnl3aGVyZX0NCi5lZGl0IGxhYmVse2Rpc3BsYXk6aW5saW5lLWZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2dhcDo2cHg7bWFyZ2luOjRweCAyMHB4IDJweCAwO2N1cnNvcjpwb2ludGVyfQ0KLmVkaXQgdGV4dGFyZWF7ZGlzcGxheTpibG9jaztib3JkZXI6MXB4IHNvbGlkICNiN2NjYzY7cGFkZGluZzoxMXB4O3dpZHRoOjEwMCU7Zm9udDppbmhlcml0O2JvcmRlci1yYWRpdXM6N3B4O3Jlc2l6ZTp2ZXJ0aWNhbDtjb2xvcjppbmhlcml0fQ0KLmVkaXQgdGV4dGFyZWE6aW52YWxpZCwuZWRpdCB0ZXh0YXJlYS5pbnZhbGlke2JvcmRlci1jb2xvcjojYWI1NTI0O2JhY2tncm91bmQ6I2ZmZjhmMn0NCmlucHV0W3R5cGU9Y2hlY2tib3hde3dpZHRoOjE3cHg7aGVpZ2h0OjE3cHg7YWNjZW50LWNvbG9yOiMxMDU3NTR9DQoudG9vbGJhcntkaXNwbGF5OmZsZXg7Z2FwOjE0cHg7ZmxleC13cmFwOndyYXA7YWxpZ24taXRlbXM6Y2VudGVyO2p1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVufQ0KI2NvbnRleHQgc3VtbWFyeXtkaXNwbGF5OmZsZXg7anVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47Zm9udC13ZWlnaHQ6NjUwfQ0KI2NvbnRleHQgc3VtbWFyeTo6YWZ0ZXJ7Y29udGVudDon77yLJ30jY29udGV4dCBkZXRhaWxzW29wZW5dPnN1bW1hcnk6OmFmdGVye2NvbnRlbnQ6J+KIkid9DQojY29udGV4dCBoM3tjb2xvcjojMTQ1NzRmO21hcmdpbjoxMnB4IDAgNXB4O2ZvbnQtc2l6ZToxNnB4fQ0KI2NvbnRleHQgcHt3aGl0ZS1zcGFjZTpwcmUtbGluZTtvdmVyZmxvdy13cmFwOmFueXdoZXJlfQ0KLmNyaXRlcmlvbntkaXNwbGF5OmdyaWQ7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOm1pbm1heCg4MHB4LDFmcikgbWlubWF4KDUwcHgsMjQlKSAxMzJweDtnYXA6MTBweDthbGlnbi1pdGVtczpjZW50ZXI7bWFyZ2luOjhweCAwfQ0KLmNyaXRlcmlvbiBzcGFue21pbi13aWR0aDowO292ZXJmbG93LXdyYXA6YW55d2hlcmV9DQouY3JpdGVyaW9uIG1ldGVye3dpZHRoOjEwMCU7aGVpZ2h0OjE4cHg7YWNjZW50LWNvbG9yOiMxNzY0NTl9DQpAbWVkaWEobWF4LXdpZHRoOjUyMHB4KXsuY3JpdGVyaW9ue2dyaWQtdGVtcGxhdGUtY29sdW1uczoxZnIgMWZyfS5jcml0ZXJpb24gc3BhbntncmlkLWNvbHVtbjoxLy0xfS5jcml0ZXJpb24gc21hbGx7dGV4dC1hbGlnbjpyaWdodH19DQpidXR0b246ZGlzYWJsZWR7b3BhY2l0eTouNDg7Y3Vyc29yOmRlZmF1bHR9I2VkaXRpbmcgcHtmb250LXNpemU6MTRweH0jZWRpdGluZ1toaWRkZW5de2Rpc3BsYXk6bm9uZX0NCkBtZWRpYSBwcmludHsjZWRpdGluZywuZWRpdCBsYWJlbCwuZWRpdCBzbWFsbHtkaXNwbGF5Om5vbmV9fQ0KPC9zdHlsZT48L2hlYWQ+PGJvZHk+PG1haW4+PGhlYWRlcj48c21hbGw+QkxBQ0tCT0FSROOAgCAv44CATE9DQUwgUkVWSUVX44CAMC43PC9zbWFsbD48aDEgaWQ9InRpdGxlIj48L2gxPg0KPHA+5pys5Zyw5aSN5qC456i/44CAwrfjgIDlsZXlvIDmn6XnnIvor4TliIbngrnlkozor4Hmja7kvY3nva7jgILnvZHpobXmj5DkuqTnirbmgIHor7fmn6XnnIvmiafooYzlm57miafjgII8L3A+PC9oZWFkZXI+DQo8c2VjdGlvbiBpZD0iZGVtb0hlbHAiIGhpZGRlbj48c3Ryb25nPuWFjeeZu+W9lea8lOekuuOAgMK344CA5YWo6YOo5Li66Jma5p6E5L2c5LiaPC9zdHJvbmc+PHA+56ysIDEg5Lu95bGV56S65oyJ6aKY5omj5YiG5bm25o2i566X77yM56ysIDIg5Lu95ruh5YiG5LiN5YaZ6K+E6K+t77yM56ysIDMg5Lu955qE5Y+N6aaI5LuF55WZ5pys5Zyw77yM56ysIDQg5Lu95L2O5YiG5pqC57yT44CC6K+V6K+V5L+u5pS556ys5LiA5Lu96K+E6K+t77yM5oiW5Yu+6YCJ4oCc6L+Z5Lu95Y+q5Lqk5YiG5pWw4oCd44CC5pys6aG15LiN5Lya5L+d5a2Y44CB5a+85Ye65oiW5o+Q5Lqk44CCPC9wPjwvc2VjdGlvbj4NCjxzbWFsbCBpZD0iYmF0Y2giPjwvc21hbGw+PHNlY3Rpb24gaWQ9Im1pc3NpbmciIGhpZGRlbiBjbGFzcz0id2FybiI+PC9zZWN0aW9uPjxkaXYgY2xhc3M9ImNhcmRzIiBpZD0ic3RhdHMiPjwvZGl2Pg0KPGRpdiBpZD0iY29udGV4dCI+PC9kaXY+DQo8bmF2PjxzZWxlY3QgaWQ9ImsiIGFyaWEtbGFiZWw9Iuetm+mAiemhueebriI+PG9wdGlvbiB2YWx1ZT0iIj7lhajpg6jpobnnm648L29wdGlvbj48L3NlbGVjdD48c2VsZWN0IGlkPSJzdGF0ZSIgYXJpYS1sYWJlbD0i5aSN5qC454q25oCBIj48b3B0aW9uIHZhbHVlPSIiPuWFqOmDqOiusOW9lTwvb3B0aW9uPjxvcHRpb24gdmFsdWU9InBlbmRpbmciPuacieW+heivhOmhuTwvb3B0aW9uPjxvcHRpb24gdmFsdWU9InNraXBwZWQiPuW3suaJuei3s+i/hzwvb3B0aW9uPjxvcHRpb24gdmFsdWU9ImxhdGUiPumAvuacn+WNleWIlzwvb3B0aW9uPjxvcHRpb24gdmFsdWU9ImNoYW5nZWQiPuWIhuWAvOaNoueulzwvb3B0aW9uPjwvc2VsZWN0PjxpbnB1dCBpZD0ic2VhcmNoIiBwbGFjZWhvbGRlcj0i5p+l57yW5Y+35oiW6K+E6ZiF55CG55SxIiBhcmlhLWxhYmVsPSLmkJzntKIiPjxidXR0b24gaWQ9ImV4cGFuZCI+5bGV5byA5pys6aG1PC9idXR0b24+PHNtYWxsIGlkPSJjb3VudCI+PC9zbWFsbD48L25hdj4NCjxzZWN0aW9uIGlkPSJlZGl0aW5nIiBoaWRkZW4+PGRpdiBjbGFzcz0idG9vbGJhciI+PHN0cm9uZyBpZD0iZmVlZGJhY2tTdW1tYXJ5Ij48L3N0cm9uZz48YnV0dG9uIGlkPSJleHBvcnQiIGRpc2FibGVkPuWvvOWHuuWkjeaguOS/ruaUuTwvYnV0dG9uPjwvZGl2Pg0KPHAgaWQ9Imhvd3RvIj48L3A+PHNtYWxsIGlkPSJub3RpY2UiIGFyaWEtbGl2ZT0icG9saXRlIj48L3NtYWxsPjwvc2VjdGlvbj4NCjxkaXYgaWQ9Imxpc3QiPjwvZGl2Pg0KPHNtYWxsPuS7heS+m+acrOWcsOaVmeWtpuWkjeaguOOAguS/neeVmeWGheWuueWOn+WIhu+8jOacquaJueaIluadkOaWmeS4jeWFqOeahOWIhuaVsOeVmeepuuOAguatpOaWh+S7tuWPr+iDveWMheWQq+ivhOmYheS+neaNru+8jOivt+WLv+maj+eoi+W6j+WIhuWPkeOAgjwvc21hbGw+DQo8L21haW4+PHNjcmlwdCB0eXBlPSJhcHBsaWNhdGlvbi9qc29uIiBpZD0iZGF0YSI+eyJ0aXRsZSI6IuaJueazqOS4juaJo+WIhuekuuS+iyDCtyDomZrmnoTor77loIIiLCJpdGVtcyI6eyJBIjp7InRpdGxlIjoi5Lik54K556Gu5a6a55u057q/IiwibWF4IjoxMCwicXVlc3Rpb25zIjp7IjEiOltbInNsb3BlIiwzLCLmraPnoa7liJflvI/lubbmsYLmlpznjociXSxbImxpbmUiLDIsIuWGmeWHuiB5PTJ4KzEg5oiW562J5Lu35b2i5byPIl1dLCIyIjpbWyJtZXRob2QiLDIsIuato+ehruS7o+WFpSJdLFsicmVzdWx0IiwzLCLnu5PmnpzmraPnoa4iXV19LCJ0ZWFjaGVyIjp7ImtpbmQiOiLorqHnrpfkuI7mjqjlr7wiLCJydWxlIjoi5qC45a+55bu65qih44CB5YWz6ZSu5o6o5a+85ZKM57uT6K6644CC562J5Lu35pa55rOV57uZ5ZCM5qC35YiG5pWw44CCIiwic2NhbGUiOiLnur/mgKfmjaLnrpciLCJsaW1pdHMiOls4MCwxMDBdLCJ6ZXJvIjoi5L+d55WZ6Zu25YiGIiwiZGlnaXRzIjoxLCJsYXRlIjoi5Y2V5YiX5aSN5qC4IiwiZGVkdWN0IjowLCJsb3ciOjYwLCJmZWVkYmFjayI6Iumaj+WIhuaPkOS6pCIsImF1ZGllbmNlIjoi5pyJ5omj5YiG55qE5L2c5LiaIiwic3R5bGUiOiLljp/lm6DkuI7lu7rorq4iLCJsZW5ndGgiOjMwMCwiZmVlZGJhY2tfcnVsZSI6IiIsImF0dGVtcHQiOiLmjInlubPlj7DmnIDmlrDorqHliIblsJ3or5UiLCJyZWNhcCI6IuaMieivhOWIhueCuSJ9LCJyZWNhcCI6eyJuIjozLCJwb2ludHMiOlt7InEiOiIyIiwicG9pbnQiOiLku6PlhaXmraXpqqQiLCJsb3N0IjoyfSx7InEiOiIxIiwicG9pbnQiOiLmlpznjociLCJsb3N0IjoxfSx7InEiOiIxIiwicG9pbnQiOiLmiKrot50iLCJsb3N0IjoxfSx7InEiOiIyIiwicG9pbnQiOiLorqHnrpfnu5PmnpwiLCJsb3N0IjoxfV19fSwiQiI6eyJ0aXRsZSI6IumYtui3g+WTjeW6lOWunumqjCIsIm1heCI6MTAwLCJxdWVzdGlvbnMiOnsiUiI6W1siZXZpZGVuY2UiLDgwLCLlrp7pmYXov4fnqIvjgIHmlbDmja7lkozni6znq4vliIbmnpAiXSxbImNhcmUiLDIwLCLlm77ooajjgIHmoIfms6jlkozliY3lkI7kuIDoh7TmgKciXV19LCJ0ZWFjaGVyIjp7ImtpbmQiOiLlrp7pqozmiqXlkYoiLCJydWxlIjoi5qC45a+55bu65qih44CB5YWz6ZSu5o6o5a+85ZKM57uT6K6644CC562J5Lu35pa55rOV57uZ5ZCM5qC35YiG5pWw44CCXG7mnKzpobnnm67kvJjlhYjop4TliJnjgIDmiqXlkYrlj6rnnIvmnInmlYjorrDlvZXkuI7liIbmnpAgODAl44CB5qCH5rOo5LiA6Ie05oCnIDIwJeOAgiIsInNjYWxlIjoi57q/5oCn5o2i566XIiwibGltaXRzIjpbODAsMTAwXSwiemVybyI6IuS/neeVmembtuWIhiIsImRpZ2l0cyI6MSwibGF0ZSI6IuWNleWIl+WkjeaguCIsImRlZHVjdCI6MCwibG93Ijo2MCwiZmVlZGJhY2siOiLku4XmnKzlnLDpooTop4giLCJhdWRpZW5jZSI6IuacieaJo+WIhueahOS9nOS4miIsInN0eWxlIjoi5Y6f5Zug5LiO5bu66K6uIiwibGVuZ3RoIjozMDAsImZlZWRiYWNrX3J1bGUiOiIiLCJhdHRlbXB0Ijoi5oyJ5bmz5Y+w5pyA5paw6K6h5YiG5bCd6K+VIiwicmVjYXAiOiLmjInor4TliIbngrkifSwicmVjYXAiOnsibiI6MSwicG9pbnRzIjpbeyJxIjoiUiIsInBvaW50Ijoi6L+H56iL5ZKM5YiG5p6QIiwibG9zdCI6MX0seyJxIjoiUiIsInBvaW50Ijoi5Zu+6KGo5qCH5rOoIiwibG9zdCI6MX1dfX19LCJyb3dzIjpbeyJ0aW1lIjoiMjAyNi0wOS0xNiAxMjowMTowMCAg56ysMeasoSIsImNvZGUiOiIxIiwiayI6IkEiLCJzY29yZSI6OS44LCJyYXciOjksIm1heGltdW0iOjEwLCJkZXRhaWxzIjp7IjEiOnsicG9pbnRzIjpbMywyXSwicmVhc29uIjoi55So5Lik54K55rGC5Ye655qE5pac546H5ZKM5oiq6Led6YO95q2j56Gu44CCIiwibG9jIjpbIuekuuS+i+S9nOetlCDCtyDnrKwgMSDlpIQiXX0sIjIiOnsicG9pbnRzIjpbMSwzXSwicmVhc29uIjoi57uT5p6cIDExIOato+ehru+8jOS7o+WFpei/h+eoi+WGmeW+l+eugOeVpeOAgiIsImxvYyI6WyLnpLrkvovkvZznrZQgwrcg56ysIDIg5aSEIl19fSwiZmxhZ3MiOltdLCJsYXRlIjoiY2xlYXIiLCJwZW5hbHR5IjowLCJmZWVkYmFjayI6IuesrDLpopjvvIjljp/lp4vmiaMx5YiG77yJ6K6h566X57uT5p6c5q2j56Gu44CC6K+35Zyo57uT5p6c5YmN5YaZ5Ye65oqK5qiq5Z2Q5qCH5Luj5YWl55u057q/5pa556iL55qE5q2l6aqk77yM5L6/5LqO5qC45a+544CCIOWGheWuueWOn+WIhiA5LzEw77yM5oyJIDgwJeKAkzEwMCUg57q/5oCn5o2i566X5ZCOIDkuOC8xMOOAgiIsImZlZWRiYWNrX2lzc3VlIjpudWxsLCJmZWVkYmFja19tb2RlIjoi6ZqP5YiG5o+Q5LqkIiwibGltaXQiOjMwMCwiaG9sZCI6ZmFsc2UsImNvbmZpcm1lZCI6ZmFsc2UsInJlcXVpcmVzX3JldmlldyI6ZmFsc2UsImJsb2NrZWQiOltdLCJvbWl0IjpmYWxzZSwiYWxsb3dfb21pdCI6dHJ1ZX0seyJ0aW1lIjoiMjAyNi0wOS0xNiAxMjowMjowMCAg56ysMeasoSIsImNvZGUiOiIyIiwiayI6IkEiLCJzY29yZSI6MTAsInJhdyI6MTAsIm1heGltdW0iOjEwLCJkZXRhaWxzIjp7IjEiOnsicG9pbnRzIjpbMywyXSwicmVhc29uIjoi5bey6aqM566X5Lik5Liq57uZ5a6a54K544CCIiwibG9jIjpbIuekuuS+i+S9nOetlCDCtyDnrKwgMSDlpIQiXX0sIjIiOnsicG9pbnRzIjpbMiwzXSwicmVhc29uIjoi5Luj5YWl5ZKM6K6h566X57uT5p6c5q2j56Gu44CCIiwibG9jIjpbIuekuuS+i+S9nOetlCDCtyDnrKwgMiDlpIQiXX19LCJmbGFncyI6W10sImxhdGUiOiJjbGVhciIsInBlbmFsdHkiOjAsImZlZWRiYWNrIjoiIiwiZmVlZGJhY2tfaXNzdWUiOm51bGwsImZlZWRiYWNrX21vZGUiOiLpmo/liIbmj5DkuqQiLCJsaW1pdCI6MzAwLCJob2xkIjpmYWxzZSwiY29uZmlybWVkIjpmYWxzZSwicmVxdWlyZXNfcmV2aWV3IjpmYWxzZSwiYmxvY2tlZCI6W10sIm9taXQiOmZhbHNlLCJhbGxvd19vbWl0IjpmYWxzZX0seyJ0aW1lIjoiMjAyNi0wOS0xNiAxMjowMzowMCAg56ysMeasoSIsImNvZGUiOiIzIiwiayI6IkIiLCJzY29yZSI6OTguOCwicmF3Ijo5NCwibWF4aW11bSI6MTAwLCJkZXRhaWxzIjp7IlIiOnsicG9pbnRzIjpbNzYsMThdLCJyZWFzb24iOiLorrDlvZXkuobls7DlgLzvvIzkvYbmsqHmnInor7TmmI7osIPoioLov4fnqIvjgILml7bpl7TovbTnvLrljZXkvY3jgIIiLCJsb2MiOlsi56S65L6L5L2c562UIMK3IOesrCAxIOWkhCJdfX0sImZsYWdzIjpbXSwibGF0ZSI6InJldmlldyIsInBlbmFsdHkiOjAsImZlZWRiYWNrIjoi5oql5ZGK77yI5Y6f5aeL5omjNuWIhu+8ieivt+WcqOaXtumXtOi9tOihpeS4iuWNleS9je+8jOW5tuivtOaYjuabsue6v+WcqOWzsOWAvOS5i+WQjuWmguS9leWbnuWIsOeos+aAgeOAgiDlhoXlrrnljp/liIYgOTQvMTAw77yM5oyJIDgwJeKAkzEwMCUg57q/5oCn5o2i566X5ZCOIDk4LjgvMTAw44CCIiwiZmVlZGJhY2tfaXNzdWUiOm51bGwsImZlZWRiYWNrX21vZGUiOiLku4XmnKzlnLDpooTop4giLCJsaW1pdCI6MzAwLCJob2xkIjpmYWxzZSwiY29uZmlybWVkIjpmYWxzZSwicmVxdWlyZXNfcmV2aWV3IjpmYWxzZSwiYmxvY2tlZCI6W10sIm9taXQiOmZhbHNlLCJhbGxvd19vbWl0IjpmYWxzZX0seyJ0aW1lIjoiMjAyNi0wOS0xNiAxMjowNDowMCAg56ysMeasoSIsImNvZGUiOiI0IiwiayI6IkEiLCJzY29yZSI6MCwicmF3IjowLCJtYXhpbXVtIjoxMCwiZGV0YWlscyI6eyIxIjp7InBvaW50cyI6WzAsMF0sInJlYXNvbiI6Iue7meWHuueahOebtOe6v+S4jee7j+i/h+S7u+S4gOe7meWumueCueOAgiIsImxvYyI6WyLnpLrkvovkvZznrZQgwrcg56ysIDEg5aSEIl19LCIyIjp7InBvaW50cyI6WzAsMF0sInJlYXNvbiI6IuacquS7o+WFpemimOebrue7meWHuueahOaoquWdkOagh++8jOe7k+aenOS4jeato+ehruOAgiIsImxvYyI6WyLnpLrkvovkvZznrZQgwrcg56ysIDIg5aSEIl19fSwiZmxhZ3MiOltdLCJsYXRlIjoiY2xlYXIiLCJwZW5hbHR5IjowLCJmZWVkYmFjayI6IuesrDHpopjvvIjljp/lp4vmiaM15YiG77yJ6K+355So57q15Z2Q5qCH5beu5ZKM5qiq5Z2Q5qCH5beu6K6h566X5pac546H77yM5YaN5Luj5YWl5LiA5Liq5bey55+l54K55rGC5oiq6Led44CCIOesrDLpopjvvIjljp/lp4vmiaM15YiG77yJ6K+35qOA5p+l6aKY55uu5oyH5a6a55qE5qiq5Z2Q5qCH77yM5bm25YaZ5Ye65Luj5YWl6L+H56iL44CCIOWGheWuueWOn+WIhiAwLzEw77yM5L+d55WZ6Zu25YiG77yM5o2i566X5ZCOIDAvMTDjgIIiLCJmZWVkYmFja19pc3N1ZSI6bnVsbCwiZmVlZGJhY2tfbW9kZSI6Iumaj+WIhuaPkOS6pCIsImxpbWl0IjozMDAsImhvbGQiOmZhbHNlLCJjb25maXJtZWQiOmZhbHNlLCJyZXF1aXJlc19yZXZpZXciOnRydWUsImJsb2NrZWQiOlsi5L2O5LqO5aSN5qC457q/Il0sIm9taXQiOmZhbHNlLCJhbGxvd19vbWl0Ijp0cnVlfV0sInN1bW1hcnkiOnsicnVuIjoi6Jma5p6E5qC35L6LIiwiZXhwZWN0ZWQiOjQsImNvbXBsZXRlIjo0LCJxdWVzdGlvbnNfbGVmdCI6MCwibm90X2ltcG9ydGVkIjowLCJ1bmF2YWlsYWJsZSI6e30sImRlbW8iOnRydWUsInZlcnNpb24iOiJiYjcyZTQ0NTcwODgyYTI0YTc4MTZlOGMiLCJoZWxkX2NvZGVzIjpbIjQiXSwiZmVlZGJhY2tfcmVhZHkiOjEsImZlZWRiYWNrX2xvY2FsIjoyfX08L3NjcmlwdD48c2NyaXB0Pg0KJ3VzZSBzdHJpY3QnDQpjb25zdCAkPXg9PmRvY3VtZW50LmdldEVsZW1lbnRCeUlkKHgpLCBkYXRhPUpTT04ucGFyc2UoJCgnZGF0YScpLnRleHRDb250ZW50KQ0KZnVuY3Rpb24gYWRkKHAsdCx0ZXh0LGNscyl7Y29uc3QgZWw9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCh0KTtlbC50ZXh0Q29udGVudD10ZXh0O2lmKGNscyllbC5jbGFzc05hbWU9Y2xzO3AuYXBwZW5kKGVsKTtyZXR1cm4gZWx9DQokKCd0aXRsZScpLnRleHRDb250ZW50PWRhdGEudGl0bGUNCmNvbnN0IGFsbD1kYXRhLnJvd3MNCmNvbnN0IHM9ZGF0YS5zdW1tYXJ5DQpjb25zdCBjaGFuZ2VzPW5ldyBNYXAoKQ0KY29uc3QgZWRpdGFibGU9ISFzLnZlcnNpb24mJiFzLnF1ZXN0aW9uc19sZWZ0DQppZihzLnZlcnNpb24pew0KIGNvbnN0IGNmZz1hZGQoJCgnY29udGV4dCcpLCdkZXRhaWxzJywnJykNCiBhZGQoY2ZnLCdzdW1tYXJ5Jywn5qC45a+55ZCE6aG555uu55qE6K+E5YiG6KeE5YiZ5LiO5Y+N6aaI6IyD5Zu0JykNCiBsZXQgZ3JvdXANCiBmb3IoY29uc3QgaXRlbSBvZiBPYmplY3QudmFsdWVzKGRhdGEuaXRlbXMpKXsNCiAgIGNvbnN0IHQ9aXRlbS50ZWFjaGVyDQogICBpZighdCljb250aW51ZQ0KICAgYWRkKGNmZywnaDMnLGl0ZW0udGl0bGUrJ+OAgMK344CA5ruh5YiGICcraXRlbS5tYXgpDQogICBjb25zdCBzY2FsZT10LnNjYWxlKyh0LnNjYWxlPT09J+aMieW5s+WPsOa7oeWIhic/Jyc6JyAnK3QubGltaXRzLmpvaW4oJ+KAkycpKycl77yMJyt0Lnplcm8pDQogICBjb25zdCBsYXRlPXQubGF0ZSsodC5sYXRlPT09J+aMiea7oeWIhuaJo+WIhic/JyAnK3QuZGVkdWN0KyclJzonJykNCiAgIGFkZChjZmcsJ3AnLFt0LmtpbmQsc2NhbGUsJ+S/neeVmSAnK3QuZGlnaXRzKycg5L2N5bCP5pWwJyxsYXRlLHQuYXR0ZW1wdCx0Lmxvdz8n5L2O5LqOICcrdC5sb3crJyUg5YWI5aSN5qC4JzonJ10uZmlsdGVyKEJvb2xlYW4pLmpvaW4oJyDCtyAnKSkNCiAgIGFkZChjZmcsJ3AnLHQucnVsZXx8J+S+neaNruacrOmhueebruaVmeW4iOmimOmdouS4juivhOWIhueCueOAgicpDQogICBpZih0LmxhdGVfbm90ZSlhZGQoY2ZnLCdwJywn6L+f5Lqk5bu66K6u77yI5LiN6Ieq5Yqo5omj5YiG77yJ44CAJyt0LmxhdGVfbm90ZSwnd2FybicpDQogICBhZGQoY2ZnLCdzbWFsbCcsJ+WtpueUn+WPjemmiOOAgCcrW3QuZmVlZGJhY2ssLi4uKHQuZmVlZGJhY2s9PT0n5YWz6ZetJz9bXTpbdC5hdWRpZW5jZSx0LnN0eWxlLHQubGVuZ3RoKycg5a2X5Lul5YaFJyx0LmZlZWRiYWNrX3J1bGVdKV0uZmlsdGVyKEJvb2xlYW4pLmpvaW4oJyDCtyAnKSkNCiAgIGNvbnN0IHJlY2FwPWl0ZW0ucmVjYXANCiAgIGlmKCFyZWNhcCljb250aW51ZQ0KICAgaWYoIWdyb3VwKXsNCiAgICAgZ3JvdXA9YWRkKCQoJ2NvbnRleHQnKSwnZGV0YWlscycsJycpDQogICAgIGFkZChncm91cCwnc3VtbWFyeScsJ+ivvuWQjuiusuivhCDCtyDluLjop4HmiaPliIbngrknKQ0KICAgICBhZGQoZ3JvdXAsJ3NtYWxsJywn5LuF57uf6K6h5pys5om55bey5a6M5pW06K+E6ZiF55qE5L2c5Lia44CC5q+P5Liq6aG555uu5oyJ5aSx5YiG5Lu95pWw5YiX5YmN5LqU6aG577yM5LiN6K6h6L+f5Lqk5ZKM5YiG5pWw5o2i566X44CC5ZCM5LiA5Lu95Y+v5Zyo5aSa6aG55aSx5YiG44CCJykNCiAgIH0NCiAgIGFkZChncm91cCwnaDMnLGl0ZW0udGl0bGUrJ+OAgMK344CA5bey6K+EICcrcmVjYXAubisnIOS7vScpDQogICBpZighcmVjYXAucG9pbnRzLmxlbmd0aClhZGQoZ3JvdXAsJ3AnLHJlY2FwLm4/J+i/meS6m+S9nOS4mueahOWGheWuueivhOWIhueCueWFqOmDqOi+vuagh+OAgic6J+WwmuaXoOWujOaVtOe7k+aenOOAgicpDQogICBmb3IoY29uc3QgeCBvZiByZWNhcC5wb2ludHMpew0KICAgICBjb25zdCByb3c9YWRkKGdyb3VwLCdkaXYnLCcnLCdjcml0ZXJpb24nKQ0KICAgICBhZGQocm93LCdzcGFuJywn6aKYICcreC5xKyfjgIAnK3gucG9pbnQpDQogICAgIGNvbnN0IG09YWRkKHJvdywnbWV0ZXInLCcnKTttLm1heD1yZWNhcC5uO20udmFsdWU9eC5sb3N0DQogICAgIGFkZChyb3csJ3NtYWxsJyx4Lmxvc3QrJyAvICcrcmVjYXAubisnIOS7veWkseWIhuOAgCcrTWF0aC5yb3VuZCh4Lmxvc3QqMTAwL3JlY2FwLm4pKyclJykNCiAgIH0NCiB9DQp9DQppZihzLnZlcnNpb24pew0KICQoJ2VkaXRpbmcnKS5oaWRkZW49ZmFsc2UNCiAkKCdmZWVkYmFja1N1bW1hcnknKS50ZXh0Q29udGVudD0n5ouf6ZqP5YiG5o+Q5Lqk5Y+N6aaIICcrcy5mZWVkYmFja19yZWFkeSsnIOS7veOAgMK344CA5pys5Zyw5L+d55WZICcrcy5mZWVkYmFja19sb2NhbCsnIOS7veOAgMK344CA5pqC57yTICcrcy5oZWxkX2NvZGVzLmxlbmd0aCsnIOS7vScNCiAkKCdob3d0bycpLnRleHRDb250ZW50PWVkaXRhYmxlPyflsZXlvIDlkI7lj6/mlLnlrabnlJ/lj43ppojjgIHmmoLnvJPkuKrliKvorrDlvZXmiJbnoa7orqTlvILluLjjgILmiorlr7zlh7rnmoTkv67mlLnmlofku7bkuqTnu5nlvZPliY3liqnmiYvvvIzph43mlrDnlJ/miJDlpI3moLjnqL/jgILmnKrmlLnliqjlj6/nm7TmjqXlpI3moLjljp/nqL/jgILov5nph4zlj6rkv53lrZjmnKzlnLDkv67mlLnvvIzkuI3kvJrmj5DkuqTmiJDnu6njgIInOifov5nmmK/pg6jliIbor5Xor4Tnu5PmnpzjgILnoa7orqTor4TliIblj6PlvoTlubblrozmiJDlhbbkvZnor4TpmIXlkI7vvIzlj6/pgJDku73kv67mlLnlj43ppojjgIInDQogJCgnbm90aWNlJykudGV4dENvbnRlbnQ9J+WkjeaguOeJiOacrCAnK3MudmVyc2lvbi5zbGljZSgwLDgpKyfjgIDCt+OAgOS4i+WIl+eKtuaAgeS7peW9k+WJjeeov+S4uuWHhuOAgicNCiAkKCdleHBvcnQnKS5oaWRkZW49IWVkaXRhYmxlfHwhIXMuZGVtbw0KIGlmKHMuZGVtbyl7DQogICQoJ2RlbW9IZWxwJykuaGlkZGVuPWZhbHNlDQogICQoJ2hvd3RvJykudGV4dENvbnRlbnQ9J+ecn+WunuWkjeaguOmhteWPr+WvvOWHuuS/ruaUueaWh+S7tu+8jOS6pOe7meWKqeaJi+eUn+aIkOaWsOeJiOacrOOAguatpOmhteS7heS+m+a8lOekuuOAgicNCiAgJCgnZXhwb3J0JykuZGlzYWJsZWQ9dHJ1ZQ0KIH0NCiBmb3IoY29uc3QgW3YsbF0gb2YgW1snYmxvY2tlZCcsJ+aague8k+S4juW+heehruiupCddLFsnY29tbWVudHMnLCfmnInlrabnlJ/lj43ppognXSxbJ2F0dGVudGlvbicsJ+WPjemmiOW+heaUuSddLFsnY2hhbmdlZEhlcmUnLCfmnKzpobXmnInkv67mlLknXV0pYWRkKCQoJ3N0YXRlJyksJ29wdGlvbicsbCkudmFsdWU9dg0KfQ0KZnVuY3Rpb24gdmFsdWUocixrKXtyZXR1cm4gY2hhbmdlcy5nZXQoci5jb2RlKT8uW2tdPz9yW2tdfQ0KZnVuY3Rpb24gaW52YWxpZChyKXsNCiBpZighY2hhbmdlcy5nZXQoci5jb2RlKT8uaGFzT3duUHJvcGVydHkoJ2ZlZWRiYWNrJykpcmV0dXJuIGZhbHNlDQogY29uc3QgdD12YWx1ZShyLCdmZWVkYmFjaycpLnRyaW0oKQ0KIHJldHVybiAhdHx8QXJyYXkuZnJvbSh0KS5sZW5ndGg+ci5saW1pdA0KfQ0KZnVuY3Rpb24gZWRpdChyLGssdil7DQogY29uc3QgZD1jaGFuZ2VzLmdldChyLmNvZGUpfHx7fQ0KIGlmKHY9PT1yW2tdKWRlbGV0ZSBkW2tdO2Vsc2UgZFtrXT12DQogaWYoT2JqZWN0LmtleXMoZCkubGVuZ3RoKWNoYW5nZXMuc2V0KHIuY29kZSxkKTtlbHNlIGNoYW5nZXMuZGVsZXRlKHIuY29kZSkNCiBjb25zdCBiYWQ9YWxsLmZpbHRlcihpbnZhbGlkKQ0KICQoJ2V4cG9ydCcpLmRpc2FibGVkPSFjaGFuZ2VzLnNpemV8fGJhZC5sZW5ndGg+MA0KICQoJ25vdGljZScpLnRleHRDb250ZW50PWJhZC5sZW5ndGg/J+ivt+S/ruato+epuueZveaIlui2hemVv+WPjemmiOOAgCcrYmFkLm1hcCh4PT4nIycreC5jb2RlKS5qb2luKCfjgIEnKTpzLmRlbW8/J+W3suaooeaLn+S/ruaUuSAnK2NoYW5nZXMuc2l6ZSsnIOS7veOAguWIt+aWsOWNs+WPr+aBouWkjeOAgic6J+W3suaciSAnK2NoYW5nZXMuc2l6ZSsnIOS7veacrOWcsOS/ruaUueOAguWvvOWHuuWJjeS4jeimgeWIt+aWsOaIluWFs+mXreOAguWvvOWFpeaWsOeov+WQjuWGjeehruiupOaPkOS6pOOAgicNCn0NCiQoJ2V4cG9ydCcpLm9uY2xpY2s9KCk9PnsNCiBpZighZWRpdGFibGV8fHMuZGVtb3x8IWNoYW5nZXMuc2l6ZXx8YWxsLnNvbWUoaW52YWxpZCkpcmV0dXJuDQogY29uc3Qgcm93cz1BcnJheS5mcm9tKGNoYW5nZXMsKFtjb2RlLGRdKT0+KHtjb2RlLC4uLmR9KSkNCiBjb25zdCBsaW5rPWFkZChkb2N1bWVudC5ib2R5LCdhJywnJykNCiBjb25zdCBhZGRyPVVSTC5jcmVhdGVPYmplY3RVUkwobmV3IEJsb2IoW0pTT04uc3RyaW5naWZ5KHtyZXZpZXc6cy52ZXJzaW9uLHJvd3N9LG51bGwsMildLHt0eXBlOidhcHBsaWNhdGlvbi9qc29uJ30pKQ0KIGxpbmsuaHJlZj1hZGRyO2xpbmsuZG93bmxvYWQ9J2JiLXJldmlldy0nK3MudmVyc2lvbi5zbGljZSgwLDgpKycuanNvbic7bGluay5jbGljaygpO2xpbmsucmVtb3ZlKCkNCiBzZXRUaW1lb3V0KCgpPT5VUkwucmV2b2tlT2JqZWN0VVJMKGFkZHIpLDIwMDApDQogJCgnbm90aWNlJykudGV4dENvbnRlbnQ9J+W3suivt+axguWvvOWHuiAnK3Jvd3MubGVuZ3RoKycg5Lu95L+u5pS544CC6K+35oqK5LiL6L2955qEIEpTT04g5paH5Lu25Lqk57uZ5Yqp5omL77yM5qC45a+55paw56i/5ZCO5YaN5o+Q5Lqk44CCJw0KfQ0KZnVuY3Rpb24gZWRpdG9yKGJveCxyKXsNCiBpZighci5ibG9ja2VkKXJldHVybg0KIGNvbnN0IHBhbmVsPWFkZChib3gsJ2RpdicsJycsJ2VkaXQnKQ0KIGlmKHIuYmxvY2tlZC5sZW5ndGgpYWRkKHBhbmVsLCdwJywn5pys56i/5pqC57yT44CAJytyLmJsb2NrZWQuam9pbign44CBJyksJ3dhcm4nKQ0KIGlmKHIuZmVlZGJhY2t8fHIuZmVlZGJhY2tfaXNzdWUpew0KICBhZGQocGFuZWwsJ2InLCfnu5nlrabkuaDogIXnmoTlj43ppojjgIDCt+OAgCcrci5mZWVkYmFja19tb2RlKQ0KICBpZihyLmZlZWRiYWNrX2lzc3VlKWFkZChwYW5lbCwncCcsci5mZWVkYmFja19pc3N1ZSwnd2FybicpDQogIGlmKGVkaXRhYmxlKXsNCiAgIGNvbnN0IGZpZWxkPWFkZChwYW5lbCwndGV4dGFyZWEnLCcnKQ0KICAgZmllbGQucm93cz0zO2ZpZWxkLnZhbHVlPXZhbHVlKHIsJ2ZlZWRiYWNrJyk7ZmllbGQuc2V0QXR0cmlidXRlKCdhcmlhLWxhYmVsJywnIycrci5jb2RlKycg5a2m55Sf5Y+N6aaIJykNCiAgIGZpZWxkLnBsYWNlaG9sZGVyPSfor7fooaXlhYXmiaPliIbngrnjgIHljp/lm6DkuI7mlLnov5vlu7rorq7vvIzkuI3lhpnlrabnlJ/ouqvku73kv6Hmga/jgIInDQogICBjb25zdCBjb3VudD1hZGQocGFuZWwsJ3NtYWxsJywnJykNCiAgIGNvbnN0IHVwZGF0ZT0oKT0+e2NvdW50LnRleHRDb250ZW50PUFycmF5LmZyb20oZmllbGQudmFsdWUpLmxlbmd0aCsnIC8gJytyLmxpbWl0Kycg5a2X44CAwrfjgIDmlLnliqjlkI7or7fkuIDlubbmoLjlr7nliIblgLzjgIInO2ZpZWxkLmNsYXNzTGlzdC50b2dnbGUoJ2ludmFsaWQnLGludmFsaWQocikpfQ0KICAgZmllbGQub25pbnB1dD0oKT0+e2VkaXQociwnZmVlZGJhY2snLGZpZWxkLnZhbHVlKTt1cGRhdGUoKX07dXBkYXRlKCkNCiAgfWVsc2UgYWRkKHBhbmVsLCdwJyxyLmZlZWRiYWNrKQ0KIH1lbHNlIGFkZChwYW5lbCwncCcsci5mZWVkYmFja19tb2RlPT09J+WFs+mXrSc/J+WtpueUn+WPjemmiOW3suWFs+mXreOAgic6J+acrOS7veaXoOaJo+WIhu+8jOaMieiuvue9ruS4jeeUn+aIkOWPjemmiOOAgicpDQogaWYoZWRpdGFibGUpew0KICBjb25zdCBsaW5lPWFkZChwYW5lbCwnZGl2JywnJykNCiAgZm9yKGNvbnN0IFtrLHRpdGxlXSBvZiBbWydob2xkJywn5pqC57yT5pys5Lu9J10sWydjb25maXJtZWQnLCflt7LlpI3moLjkvY7liIbmiJblpJrmrKHlsJ3or5UnXSxbJ29taXQnLCfov5nku73lj6rkuqTliIbmlbDvvIzor4Tor63nlZnlnKjmnKzlnLAnXV0pew0KICAgaWYoaz09PSdjb25maXJtZWQnJiYhci5yZXF1aXJlc19yZXZpZXcpY29udGludWUNCiAgIGlmKGs9PT0nb21pdCcmJiFyLmFsbG93X29taXQpY29udGludWUNCiAgIGNvbnN0IGxhYmVsPWFkZChsaW5lLCdsYWJlbCcsJycpLGZsYWc9YWRkKGxhYmVsLCdpbnB1dCcsJycpDQogICBmbGFnLnR5cGU9J2NoZWNrYm94JztmbGFnLmNoZWNrZWQ9ISF2YWx1ZShyLGspO2ZsYWcub25jaGFuZ2U9KCk9PmVkaXQocixrLGZsYWcuY2hlY2tlZCkNCiAgIGFkZChsYWJlbCwnc3BhbicsdGl0bGUpDQogIH0NCiB9DQogYWRkKGJveCwnYicsJ+aVmeW4iOWkjeaguOS+neaNriDCtyDku4XmnKzlnLAnKQ0KfQ0KJCgnYmF0Y2gnKS50ZXh0Q29udGVudD0n5om55qyhICcrcy5ydW4rJ+OAgMK344CA5bey5a+85YWlICcrYWxsLmxlbmd0aCsnIC8gJytzLmV4cGVjdGVkKycg5Lu9Jw0KaWYoT2JqZWN0LmtleXMocy51bmF2YWlsYWJsZSkubGVuZ3RoKXsNCiAgJCgnbWlzc2luZycpLmhpZGRlbj1mYWxzZQ0KICBhZGQoJCgnbWlzc2luZycpLCdzdHJvbmcnLCfmnKrlr7zlhaUgJytzLm5vdF9pbXBvcnRlZCsnIOS7ve+8jOS7peS4i+mhueebruWNleWIlycpDQogIGZvcihjb25zdCBbayx4XSBvZiBPYmplY3QuZW50cmllcyhzLnVuYXZhaWxhYmxlKSlhZGQoJCgnbWlzc2luZycpLCdwJyxrKyfjgIAnK3gubisnIOS7veOAgCcreC5yZWFzb24pDQp9DQpjb25zdCBza2lwcGVkPXI9PnIuZmxhZ3MuaW5jbHVkZXMoJ2FscmVhZHlfZ3JhZGVkJykNCmNvbnN0IG5Ta2lwcGVkPWFsbC5maWx0ZXIoc2tpcHBlZCkubGVuZ3RoDQppZihuU2tpcHBlZCkkKCdiYXRjaCcpLnRleHRDb250ZW50Kz0n44CAwrfjgIDlt7Lmibnot7Pov4cgJytuU2tpcHBlZCsnIOS7vScNCmZvcihjb25zdCBbbmFtZSx2YWxdIG9mIFtbJ+acrOasoemcgOivhCcscy5leHBlY3RlZC1uU2tpcHBlZF0sWyflt7LlrozmiJAnLHMuY29tcGxldGVdLFsn5b6F6K+E5oiW5p2Q5paZ6Zeu6aKYJyxzLmV4cGVjdGVkLXMuY29tcGxldGUtblNraXBwZWRdLFsn6YC+5pyf5Y2V5YiXJyxhbGwuZmlsdGVyKHI9PnIubGF0ZT09PSdyZXZpZXcnKS5sZW5ndGhdXSl7DQogIGNvbnN0IGJveD1hZGQoJCgnc3RhdHMnKSwnZGl2JywnJywnYm94Jyk7YWRkKGJveCwnc21hbGwnLG5hbWUpO2FkZChib3gsJ3N0cm9uZycsU3RyaW5nKHZhbCkpDQp9DQpmb3IoY29uc3QgW2tleSx0XSBvZiBPYmplY3QuZW50cmllcyhkYXRhLml0ZW1zKSlhZGQoJCgnaycpLCdvcHRpb24nLHQudGl0bGUpLnZhbHVlPWtleQ0KbGV0IG9wZW5lZD1mYWxzZQ0KZnVuY3Rpb24gcmVuZGVyKCl7DQogY29uc3Qgc2VsZWN0ZWQ9JCgnaycpLnZhbHVlLHN0YXR1cz0kKCdzdGF0ZScpLnZhbHVlLHE9JCgnc2VhcmNoJykudmFsdWUudG9Mb3dlckNhc2UoKS50cmltKCkNCiBjb25zdCBmaWx0ZXJzPXtsYXRlOnI9PnIubGF0ZT09PSdyZXZpZXcnLHNraXBwZWQscGVuZGluZzpyPT5yLnNjb3JlPT09bnVsbCYmIXNraXBwZWQociksY2hhbmdlZDpyPT5yLnNjb3JlIT09bnVsbCYmci5yYXchPT1yLnNjb3JlLGJsb2NrZWQ6cj0+ci5ibG9ja2VkPy5sZW5ndGgsY29tbWVudHM6cj0+ISFyLmZlZWRiYWNrLGF0dGVudGlvbjpyPT4hIXIuZmVlZGJhY2tfaXNzdWUsY2hhbmdlZEhlcmU6cj0+Y2hhbmdlcy5oYXMoci5jb2RlKX0NCiBjb25zdCByb3dzPWFsbC5maWx0ZXIocj0+KCFzZWxlY3RlZHx8ci5rPT09c2VsZWN0ZWQpJiYoIXN0YXR1c3x8ZmlsdGVyc1tzdGF0dXNdKHIpKSYmKCFxfHwoJyMnK3IuY29kZSsnICcrSlNPTi5zdHJpbmdpZnkoci5kZXRhaWxzKSsnICcrKHZhbHVlKHIsJ2ZlZWRiYWNrJyl8fCcnKSkudG9Mb3dlckNhc2UoKS5pbmNsdWRlcyhxKSkpDQogJCgnY291bnQnKS50ZXh0Q29udGVudD1yb3dzLmxlbmd0aCsnIC8gJythbGwubGVuZ3RoKycg5Lu9Jw0KICQoJ2xpc3QnKS5yZXBsYWNlQ2hpbGRyZW4oKQ0KIGZvcihjb25zdCByIG9mIHJvd3Mpew0KICBjb25zdCBib3g9YWRkKCQoJ2xpc3QnKSwnZGV0YWlscycsJycpLGl0ZW09ZGF0YS5pdGVtc1tyLmtdDQogIGJveC5vcGVuPW9wZW5lZHx8KGRhdGEuc3VtbWFyeS5kZW1vJiZyLmNvZGU9PT0nMScpDQogIGlmKChyLnNjb3JlPT09bnVsbCYmIXNraXBwZWQocikpfHxyLmxhdGU9PT0ncmV2aWV3J3x8ci5ibG9ja2VkPy5sZW5ndGh8fHIuZmVlZGJhY2tfaXNzdWUpYm94LmRhdGFzZXQuaXNzdWU9J3llcycNCiAgY29uc3Qgcz1hZGQoYm94LCdzdW1tYXJ5JywnJykNCiAgYWRkKHMsJ3N0cm9uZycsJyMnK3IuY29kZSk7YWRkKHMsJ3NwYW4nLGl0ZW0udGl0bGUpDQogIGFkZChzLCd0aW1lJyxyLnRpbWUpDQogIGlmKHNraXBwZWQocikpew0KICAgIGFkZChzLCdzbWFsbCcsJ+W3suacieaJueaUueiusOW9lScpDQogICAgYWRkKHMsJ2InLCflt7Lot7Pov4cnKQ0KICAgIGFkZChzLCdpJyxyLmxhdGU9PT0ncmV2aWV3Jz8n6YC+5pyf5Y2V5YiXJzon5pyq6YeN6K+EJykNCiAgICBhZGQoYm94LCdwJywn5pys5qyh5pyq6YeN6K+E77yM5Lmf5LiN5Lya5bCG5YW25LuW6K+E5YiG6ICF55qE5oiQ57up5aGr5YWl5pys5qCP44CCJykNCiAgICBjb250aW51ZQ0KICB9DQogIGFkZChzLCdzbWFsbCcsci5yYXc9PT1udWxsPyfljp/liIblvoXlrponOifljp/liIYgJytyLnJhdysnLycrci5tYXhpbXVtKQ0KICBhZGQocywnYicsci5zY29yZT09PW51bGw/J+W+heivhCc6J+aLn+W9lSAnK3Iuc2NvcmUrJy8nK2l0ZW0ubWF4KQ0KICBjb25zdCBtYXJrPXtyZXZpZXc6J+mAvuacn+WNleWIlycsaWdub3JlZDon5pel5pyf6LGB5YWNJyxrZXB0OifpgL7mnJ/kuI3miaMnLGRlZHVjdGVkOifov5/kuqTmiaMgJytyLnBlbmFsdHl9W3IubGF0ZV0NCiAgYWRkKHMsJ2knLHIuYmxvY2tlZD8ubGVuZ3RoPyfmmoLnvJMnOm1hcmt8fCAoci5zY29yZT09PW51bGw/J+W+heWkhOeQhic6ci5mZWVkYmFja19pc3N1ZT8n5Y+N6aaI5b6F5pS5JzpyLmZlZWRiYWNrP3IuZmVlZGJhY2tfbW9kZTon5bey6K+EJyksYm94LmRhdGFzZXQuaXNzdWU/J3dhcm4nOicnKQ0KICBpZihtYXJrKWFkZChib3gsJ3AnLG1hcmsrKHIubGF0ZT09PSdkZWR1Y3RlZCc/JyDliIbvvIzlt7LorqHlhaXmi5/lvZXmiJDnu6njgIInOnIubGF0ZT09PSdyZXZpZXcnPyfvvIzlvoXlhrPlrprmmK/lkKbmj5DkuqTjgIInOifjgIInKSkNCiAgaWYoci5mbGFncy5sZW5ndGgpYWRkKGJveCwncCcsci5mbGFncy5qb2luKCcgwrcgJyksJ3dhcm4nKQ0KICBlZGl0b3IoYm94LHIpDQogIGZvcihjb25zdCBbaWQsbV0gb2YgT2JqZWN0LmVudHJpZXMoci5kZXRhaWxzKSl7DQogICAgY29uc3QgZW50cnk9YWRkKGJveCwnZGl2JywnJywnYW5zd2VyJykNCiAgICBhZGQoZW50cnksJ2InLCfpopggJytpZCsn44CAJykNCiAgICBpZihtJiZtLnBvaW50cyltLnBvaW50cy5mb3JFYWNoKChzY29yZSxqKT0+e2NvbnN0IFtrZXksbWF4LGNvbmRpdGlvbl09aXRlbS5xdWVzdGlvbnNbaWRdW2pdO2NvbnN0IGVsPWFkZChlbnRyeSwnc3BhbicsKGNvbmRpdGlvbi5sZW5ndGg8PTIyP2NvbmRpdGlvbjprZXkpKyfjgIAnK3Njb3JlKycvJyttYXgpO2VsLnRpdGxlPWNvbmRpdGlvbn0pDQogICAgaWYobSl7YWRkKGVudHJ5LCdwJyxtLnJlYXNvbik7YWRkKGVudHJ5LCdzbWFsbCcsJ+S+neaNruOAgCcrbS5sb2Muam9pbign44CBJykpfWVsc2UgYWRkKGVudHJ5LCdzbWFsbCcsJ+WwmuaXoOivhOmYheiusOW9lScpDQogIH0NCiB9DQp9DQpmb3IoY29uc3QgZSBvZiBbJ2snLCdzdGF0ZScsJ3NlYXJjaCddKSQoZSkuYWRkRXZlbnRMaXN0ZW5lcignaW5wdXQnLHJlbmRlcikNCiQoJ2V4cGFuZCcpLm9uY2xpY2s9KCk9PntvcGVuZWQ9IW9wZW5lZDtkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCcjbGlzdCBkZXRhaWxzJykuZm9yRWFjaCh4PT54Lm9wZW49b3BlbmVkKTskKCdleHBhbmQnKS50ZXh0Q29udGVudD1vcGVuZWQ/J+aUtui1t+acrOmhtSc6J+WxleW8gOacrOmhtSd9DQpyZW5kZXIoKQ0KPC9zY3JpcHQ+PC9ib2R5PjwvaHRtbD4NCg==</script>
+<script>'use strict';
+const get=id=>document.getElementById(id)
+const course=get('course'),mode=get('mode'),msg=get('prompt'),statusBox=get('promptStatus')
+const heading=['tagline','lineOne','lineTwo'].map(get)
+const standard=heading.map(s=>s.textContent)
+const preview=['先做演练。','用虚构作业测试本机评阅和模拟浏览器。','不用登录学校，不会写入成绩。']
+const notes={
+  codex:'在 Codex 桌面端打开解压目录作为项目，在该项目里开始对话。无需另装全局技能。',
+  dsh:'在 DeepSeek Harness 桌面端选择解压目录作为工作区，允许本地文件与终端工具。普通网页聊天无法运行此项目。',
+  claude:'在 Claude Code 打开解压后的文件夹。已使用命令行的老师，可在这个文件夹内启动 Claude Code。它会读取项目说明 CLAUDE.md。',
+  agy:'在 Antigravity 打开解压目录作为工作区，在该工作区的 Agent 对话里发任务。按客户端提示确认项目权限。',
+  workbuddy:'在 WorkBuddy 桌面端点“新建任务”，把工作目录选为能看到 TRY.md 的文件夹。保留默认权限，按需确认本项目的操作。',
+  doubao:'用豆包工作独立 PC 客户端，选择或授权能看到 TRY.md 的本机文件夹。如果只能上传附件，先停在这一步。'
+}
+const imports={
+  workbuddy:'WorkBuddy 项目目录已带试用技能。若客户端没有发现它，可尝试从“技能 → 添加技能 → 上传技能”导入下方小包，在该项目中发起“Blackboard 兼容性试用”。',
+  doubao:'若豆包工作提供“导入本地技能”入口，可尝试导入下方小包，再指定本地解压目录并发起“Blackboard 兼容性试用”。若导入受限，回到上面的试用指令即可。'
+}
+for(const b of document.querySelectorAll('[data-host]'))b.addEventListener('click',()=>{
+  for(const other of document.querySelectorAll('[data-host]'))other.setAttribute('aria-pressed',String(b===other))
+  const host=b.dataset.host, test=Object.hasOwn(imports,host)
+  clearApproval();update()
+  get('clientHelp').textContent=notes[host]
+  heading.forEach((node,i)=>{node.textContent=(test?preview:standard)[i]})
+  get('trial').hidden=!test
+  document.body.classList.toggle('testing',test)
+  get('secondLink').textContent=test?'试用步骤':'如何提交'
+  get('secondLink').href=test?'#trial':'#review'
+  get('skillHelp').textContent=imports[host]||''
+  get('copyTrial').textContent='复制试用指令'
+  get('trialStatus').textContent='无需输入课程名。试用只使用程序自带的虚构材料。'
+  get('skillStatus').textContent='已能复制上面的指令时，可跳过这一步。'
+})
+const presets={
+ '按项目判断':'先按教师题面和已有量表逐项核对。计算题看关键步骤和结论，报告看有效记录与分析。等价做法按同一标准给分。',
+ '计算与推导':'每题按方法与建模 30%、关键推导 40%、结论与单位 30% 计分。等价方法同样给分。前题错误带入后题时，同一处不重复扣分。',
+ '实验报告':'只评报告。有效工作量占 80%，检查实验过程、有效数据和分析。完成细致程度占 20%，检查图表标注、单位、结论与数据是否一致。模板和重复文字不计工作量。',
+ '问答与论文':'观点与准确性 40%，证据和论证 40%，结构与表达 20%。允许有依据的不同结论。指出具体薄弱处，不凭篇幅或文风推测作者。',
+ '代码作业':'功能与思路 50%，边界条件和测试说明 30%，可读性与说明 20%。仅静态阅读和核对提交的测试记录。未运行的结果注明未验证。'
+}
+const templateKeys=['course','term','site','slot','scope','targets','kind','rubric','extra','scale','min','max','zero','digits','low','late','penalty','lateNote','attempt','plan','sampleCount','comments','audience','style','length','tone','recap']
+const val=id=>get(id).value.trim()
+const lines=s=>s.split(/\r\n|[\n\r\u2028\u2029\u0085]/).map(x=>x.trim()).filter(Boolean)
+const canonical=t=>t.normalize('NFKC').replace(/\s/g,'').toLowerCase()
+const initial=Object.fromEntries(templateKeys.map(id=>[id,get(id).value]))
+const fields=['title','kind','late','feedback','rule','scale','min','max','zero']
+const itemRange=x=>['线性换算','限制上下限'].includes(x)
+const allRows=()=>[...get('exceptions').querySelectorAll('.exception')]
+const rules=()=>allRows().map(r=>Object.fromEntries(fields.map(key=>[key,r.querySelector('[data-x="'+key+'"]').value.trim()])))
+const courseName=()=>val('course').replace(/^《(.+)》$/,'$1').trim()
+const targetNames=()=>val('scope')==='只改指定作业'?lines(val('targets')):[]
+const scopeName=()=>val('scope')==='只改指定作业'?targetNames().map(x=>'《'+x+'》').join('、'):'本次分给我的全部待评作业'
+const effective=(k,defaultKey)=>[val(defaultKey),...rules().map(x=>x[k]).filter(x=>x!=='沿用')]
+const anyFeedback=()=>effective('feedback','comments').some(x=>x!=='关闭')
+const hasSend=()=>effective('feedback','comments').includes('随分提交')
+const reviewLate=()=>effective('late','late').includes('单列复核')
+const validNum=(id,integer=false)=>get(id).validity.valid&&(integer?/^\d{1,4}$/:/^\d{1,6}(?:\.\d{1,2})?$/).test(val(id))
+function clearApproval(keepId=false){
+ get('approve').checked=false
+ if(!keepId){get('reviewId').value='';get('lateAction').value='skip';get('authMode').value='asReviewed'}
+ get('copySend').textContent='复制提交指令'
+}
+function configError(){
+ if(mode.value==='demo')return ''
+ const c=courseName()
+ if(!c||['课程全名','请填写课程名','《》'].includes(c))return '请先填上平台显示的课程全名。'
+ if(/[\u0000-\u001f\u0085\u2028\u2029]|【批改设置】|【设置结束】/u.test(c))return '请检查课程名，多余的控制字符或设置标记需要去掉。'
+ const slot=val('slot')
+ if(slot&&(!/^[\p{L}\p{N}_.-]{1,48}$/u.test(slot)||/^\d+$/.test(slot)))return '账号别名请用代号，不要填写工号或账号。'
+ if(val('site')){
+  let u
+  try{u=new URL(val('site'))}catch{return '请填写学校公开的 HTTPS 网址，或留空。'}
+  if(u.protocol!=='https:'||u.username||u.password||!/^https:\/\/[^/]/i.test(val('site'))||/[\\\s?#]/.test(val('site')))return '网址只接受没有登录参数的公开 HTTPS 入口。'
+ }
+ const rs=rules()
+ const pool=mode.value==='grade'?templateKeys.map(val).concat(rs.flatMap(x=>Object.values(x))):[c,val('term'),slot,val('site')]
+ if(pool.some(x=>/【批改设置】|【设置结束】|[\u0000-\u0008\u000b\u000c\u000e-\u001f\u0085\u2028\u2029]|(?:口令|账号密码|密码|cookie|token|验证码)\s*[:：=]/i.test(x)))return '请移除设置标记、控制字符或登录凭据。'
+ if(mode.value!=='grade')return ''
+ const names=targetNames().map(canonical)
+ if(val('scope')==='只改指定作业'&&!names.length)return '已选择只改指定作业。请填写作业全名，每行一个。'
+ if(new Set(names).size!==names.length)return '指定作业名称重复，请合并。'
+ if(val('scale')!=='按平台满分'&&(!validNum('min')||!validNum('max')||+val('min')>=+val('max')))return '最低、最高百分比应在 0 到 100 之间，最低值要小于最高值。'
+ if(val('late')==='按满分扣分'&&!validNum('penalty'))return '请在迟交设置中填写 0.01 到 100 之间的扣分比例。'
+ if((val('low')||get('low').validity.badInput)&&!validNum('low'))return '低分复核线为 0 到 100 之间的百分比，可留空。'
+ if(anyFeedback()&&!validNum('length',true))return '请把批注长度设置为 80 到 1000 之间的整数。'
+ if(rs.length>36)return '单项例外最多 36 条，请分批设置。'
+ const seen=new Set()
+ for(const x of rs){
+  const name=canonical(x.title)
+  if(!name||x.title.includes('｜'))return '请补齐单项例外的作业全名，名称中不要有全角竖线。'
+  if(seen.has(name))return '同一作业有多条例外，请合并为一条。'
+  if(names.length&&!names.includes(name))return '单项例外的名称须与上方指定作业完全对应。'
+  if([x.kind,x.late,x.feedback,x.scale].every(v=>v==='沿用')&&!x.rule)return '请填写单项例外规则，或移除空的例外。'
+  if(itemRange(x.scale)&&(![x.min,x.max].every(v=>/^\d{1,3}(?:\.\d{1,2})?$/.test(v)&&+v<=100)||+x.min>=+x.max))return '请检查单项例外的区间，最低值要小于最高值，范围在 0 到 100 之间。'
+  seen.add(name)
+ }
+ if(pool.join('').length>25500)return '说明较长，请精简或分批处理。'
+ return ''
+}
+function compose(){
+ const name='《'+courseName()+'》',lead='请先读当前文件夹的 START.md，自动准备环境。'
+ if(mode.value==='demo')return lead+'用虚构课堂演示一次批改，说明批改和复核结果。不要访问学校网站。'
+ if(mode.value==='inventory')return lead+'只盘点'+name+'里分给我的待评项目、项目全名、平台满分和逾期数量，不下载学生答卷，不提交成绩。'+
+   [['学期或班级','term'],['本机别名','slot'],['学校入口','site']].filter(x=>val(x[1])).map(([k,id])=>'\n'+k+'｜'+val(id)).join('')
+ const out=['【批改设置】']
+ function field(key,value){if(value)out.push(key+'｜'+value)}
+ field('课程',courseName());field('学期',val('term'));field('账号别名',val('slot'));field('网址',val('site'))
+ field('范围',val('scope'));targetNames().forEach(x=>field('作业',x))
+ field('题型',val('kind'));lines(val('rubric')).forEach(x=>field('评分要求',x));lines(val('extra')).forEach(x=>field('补充说明',x))
+ field('换算',val('scale'))
+ if(val('scale')!=='按平台满分'){field('区间',val('min')+'~'+val('max'));field('零分',val('zero'))}
+ field('小数位',val('digits'));field('迟交',val('late'))
+ if(val('late')==='按满分扣分')field('扣分比例',val('penalty'))
+ if(reviewLate())field('迟交建议',val('lateNote'))
+ field('低分复核',val('low'));field('重交',val('attempt'));field('流程',val('plan'));field('学生反馈',val('comments'))
+ if(val('plan')==='先试评一批')field('试评份数',val('sampleCount'))
+ field('讲评汇总',val('recap'))
+ if(anyFeedback()){
+  field('反馈对象',val('audience'));field('反馈内容',val('style'));field('反馈字数',val('length'));field('反馈要求',val('tone'))
+ }
+ for(const r of rules()){
+   field('项目例外',[r.title,r.kind,r.late,r.feedback,r.rule||'—'].join('｜'))
+   if(r.scale!=='沿用')field('项目换算',[r.title,r.scale,...(itemRange(r.scale)?[r.min+'~'+r.max,r.zero]:[])].join('｜'))
+ }
+ out.push('【设置结束】')
+ return lead+'帮我批改'+name+'。按 tools/settings.md 载入下面的完整设置，核实本人课程、作业名称和平台满分。已评的同一次尝试跳过，材料或归属不明的单列。只生成本地复核稿，不提交成绩或反馈。\n\n'+out.join('\n')
+}
+function previewCalc(){
+ const scaling=val('scale')!=='按平台满分',isLate=val('sampleLate')==='迟交'
+ get('scaleHelp').textContent=val('scale')==='线性换算'?'把 0–100% 等比例映射到所选区间，再乘以平台满分。零分按上方选项处理。':'只调整低于下限或高于上限的值，区间内维持原比例。零分按上方选项处理。'
+ if(!validNum('sampleRaw')||!validNum('sampleTop')||(scaling&&(!validNum('min')||!validNum('max')||+val('min')>=+val('max')))||(isLate&&val('late')==='按满分扣分'&&!validNum('penalty'))){
+  get('calculation').textContent=get('quickScore').textContent='请检查试算数字或区间';return
+ }
+ // Basis points and integer half-up rounding, consistent with the Python Decimal scorer.
+ const bp=id=>BigInt(Math.round(+val(id)*100)),unit=10n**BigInt(2-Number(val('digits'))),top=bp('sampleTop')
+ const round=(a,b)=>{const x=((2n*a+b*unit)/(2n*b*unit))*unit;return a<0n?0n:x>top?top:x}
+ let p=bp('sampleRaw')*10000n
+ if(scaling&&(p||val('zero')==='参与换算')){
+  const a=bp('min'),b=bp('max')
+  p=val('scale')==='线性换算'?a*10000n+bp('sampleRaw')*(b-a):p<a*10000n?a*10000n:p>b*10000n?b*10000n:p
+ }
+ const score=round(top*p,100000000n)
+ const final=isLate&&val('late')==='按满分扣分'?round(score*10000n-top*bp('penalty'),10000n):score
+ const fmt=t=>String(Number(t)/100)
+ const hint=val('low')&&validNum('low')&&final*10000n<top*bp('low')?'，低于复核线':''
+ get('quickScore').textContent=val('sampleRaw')+'% → '+fmt(final)+' / '+fmt(top)
+ get('calculation').textContent='平台换算后 '+fmt(score)+' 分'+(isLate?val('late')==='按满分扣分'?'，迟交扣 '+fmt(score-final)+' 分':val('late')==='单列复核'?'，逾期单列复核':'，迟交不扣分':'')+'，拟录 '+fmt(final)+' / '+fmt(top)+hint+'。'
+}
+function updateSend(err){
+ const valid=!err&&mode.value==='grade',id=val('reviewId')
+ get('lateAuth').hidden=!reviewLate()
+ get('omitTip').hidden=!hasSend()
+ get('authModeBox').hidden=!hasSend()
+ get('authorization').hidden=mode.value!=='grade'
+ const msg=valid&&id&&!/^[a-f0-9]{8}$/i.test(id)?'版本号是复核页显示的 8 位字母或数字，可留空。':''
+ get('approve').disabled=!valid||!!msg
+ get('copySend').disabled=!valid||!!msg||!get('approve').checked
+ get('sendStatus').textContent=msg||(!valid?'先完成第 2 步的课程与评分设置。':'复核后将指令发到原对话。复制本身不会写入 Blackboard。')
+ let line='我已复核《'+courseName()+'》'+(val('term')?'（'+val('term')+'）':'')+'本批'+(id?'版本 '+id.toLowerCase():'最新')+'复核稿。仅处理'+scopeName()+'。'
+ line+='只将完整、已确认的成绩逐份提交到本人的委派评分者栏，保留未核对，不写最终成绩。'
+ const exceptions=rules().filter(x=>x.feedback!=='沿用').map(x=>'《'+x.title+'》'+x.feedback)
+ line+=hasSend()&&val('authMode')==='asReviewed'?'我授权将本稿中标为“随分提交”的学生反馈原样填入对应的“给学习者的反馈”。默认设置为'+val('comments')+(exceptions.length?'，例外为'+exceptions.join('、'):'')+'。已单独撤回的评语及其余反馈均不写入。':'只交分数，不写任何反馈或备注。'
+ if(reviewLate())line+=val('lateAction')==='include'?'已确认单列的逾期，按稿中分数一并提交。':'单列复核的逾期先留空。'
+ line+='已评、暂缓、异常和未完成的跳过。若范围或设置与本稿不一致，先停下核实。请汇报回执和未提交项。'
+ get('pSend').textContent=valid&&!msg?line:'完成本次设置并复核后，这里会出现对应的提交指令。'
+}
+function update(){
+ const grade=mode.value==='grade',demo=mode.value==='demo',err=configError()
+ course.disabled=demo;get('setupFields').hidden=demo;get('grading').hidden=!grade
+ get('picCourse').textContent=demo?'虚构课堂':courseName()||'本学期课程'
+ get('targetBox').hidden=val('scope')!=='只改指定作业'
+ for(const r of allRows())r.querySelector('.itemRange').hidden=!itemRange(r.querySelector('[data-x="scale"]').value)
+ get('scaleBox').hidden=val('scale')==='按平台满分'
+ get('penaltyRow').hidden=val('late')!=='按满分扣分'
+ get('lateNoteBox').hidden=!reviewLate()
+ get('sampleCountBox').hidden=val('plan')!=='先试评一批'
+ get('lateSummary').textContent=val('late')+(val('late')==='按满分扣分'?' '+val('penalty')+'%':'')+' · '+['整数','1 位小数','2 位小数'][Number(val('digits'))]
+ get('exceptSummary').textContent=rules().length?rules().length+' 项例外':val('extra')?'已填补充说明':'例如 实验一免除误标迟交'
+ get('commentOptions').hidden=!anyFeedback()
+ get('feedbackHelp').textContent=({'关闭':'默认不生成批注，也不打开反馈栏。','仅本地预览':'先看看扣分说明。提交时只填分数，评语留在复核稿里。','随分提交':'先出本地稿，复核并授权后才写入“给学习者的反馈”。'})[val('comments')]+(rules().some(v=>v.feedback!=='沿用')?' 个别作业按下方例外处理。':'')
+ get('commentExample').textContent=val('style')==='原因与建议'?'第 2 题（原始扣 2 分）斜率正确，截距代入时漏了负号。建议把求得的直线代回两个已知点检查。':'第 2 题（原始扣 2 分）截距计算扣 1 分、代入检验扣 1 分。'
+ get('preset').textContent=val('rubric')?'替换为规则范例':'填入规则范例'
+ get('copy').disabled=!!err;get('saveTemplate').disabled=!!err||!grade
+ get('copy').textContent=demo?'复制演练指令':grade?'复制批改指令':'复制盘点指令'
+ const output=err?'':compose()
+ msg.textContent=output||err
+ get('previewText').hidden=!!err
+ get('overview').replaceChildren()
+ const tags=grade?[val('scope'),val('scale')+(val('scale')==='按平台满分'?'':' '+val('min')+'–'+val('max')+'%'),'反馈'+val('comments'),...(rules().length?[rules().length+' 项例外']:[])]:[demo?'只用虚构作业':'只盘点，不下载答卷']
+ for(const word of tags){const node=document.createElement('span');node.textContent=word;get('overview').append(node)}
+ statusBox.textContent=err||(demo?'演练不用登录学校，可以跳过下一步。':grade?'本轮只生成复核稿。确认后再使用下方的提交指令。':'在客户端查看清单后，可回到这里填写指定作业。')
+ statusBox.classList.toggle('error',!!err&&!!courseName())
+ previewCalc()
+ updateSend(err)
+}
+function bindRow(x){
+ const row=get('exceptionRow').content.firstElementChild.cloneNode(true)
+ for(const f of fields){
+  const target=row.querySelector('[data-x="'+f+'"]')
+  if(x)fillControl(target,x[f])
+ }
+ row.querySelector('.remove').onclick=()=>{row.remove();clearApproval();update()}
+ return row
+}
+get('addException').onclick=()=>{
+ if(rules().length>=36){get('exceptSummary').textContent='本批最多 36 条，请分批设置。';return}
+ const node=bindRow();get('exceptions').append(node)
+ node.querySelector('input').focus()
+ clearApproval();update()
+}
+get('preset').onclick=()=>{
+ if(val('rubric')&&val('rubric')!==presets[val('kind')]&&!window.confirm('用所选题型的范例替换已填写的评分要求？'))return
+ get('rubric').value=presets[val('kind')]
+ get('rubric').focus();clearApproval();update()
+}
+function fillControl(el,v){
+ if(typeof v!=='string'||v.length>4000||(el.maxLength>=0&&v.length>el.maxLength))throw Error('内容超出限制')
+ el.value=v
+ if(el.value!==v||(el.tagName==='SELECT'&&el.selectedIndex<0))throw Error('选项不匹配')
+}
+function snapshot(){return {format:'bb-teacher/7',values:Object.fromEntries(templateKeys.map(id=>[id,get(id).value])),exceptions:rules()}}
+function install(t,verify=true){
+ if(!t||t.format!=='bb-teacher/7'||!t.values||!Array.isArray(t.exceptions)||t.exceptions.length>36||
+    Object.keys(t.values).length!==templateKeys.length||Object.keys(t).length!==3)throw Error('模板格式不符')
+ const previous=snapshot()
+ for(const key of templateKeys)fillControl(get(key).cloneNode(true),t.values[key])
+ const rows=t.exceptions.map(x=>{if(!x||Object.keys(x).length!==fields.length)throw Error('单项例外缺项');return bindRow(x)})
+ for(const key of templateKeys)get(key).value=t.values[key]
+ get('exceptions').replaceChildren(...rows)
+ mode.value='grade'
+ if(verify&&configError()){const message=configError();install(previous,false);throw Error(message)}
+ get('extras').open=!!rows.length||!!val('extra')||val('recap')!==initial.recap
+ get('identity').open=!!(val('term')||val('site')||val('slot'))
+ get('moreScoring').open=['low','digits','late','attempt','lateNote'].some(x=>val(x)!==initial[x])
+ get('calculator').open=false
+ for(const k of ['sampleLate','sampleTop','sampleRaw'])get(k).value=({sampleLate:'按时',sampleRaw:'60',sampleTop:'100'})[k]
+ clearApproval();update()
+}
+get('saveTemplate').onclick=()=>{
+ if(configError()||mode.value!=='grade')return
+ const link=document.createElement('a')
+ const addr=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}))
+ link.href=addr;link.download='Blackboard-课程模板-v0.7.json';document.body.append(link);link.click();link.remove()
+ setTimeout(()=>URL.revokeObjectURL(addr),3000)
+ get('tplMsg').textContent='已请求下载本课程的设置。下次点“载入模板”，核对学期、例外和反馈范围后使用。'
+}
+get('loadTemplate').onclick=()=>get('templateFile').click()
+get('templateFile').onchange=async e=>{
+ const f=e.target.files[0]
+ if(!f)return
+ try{
+  if(f.size>132000)throw Error()
+  install(JSON.parse(await f.text()))
+  get('tplMsg').textContent='已载入课程模板。请核对课程、作业范围、单项例外和学生反馈。提交确认仍为空。'
+ }catch{get('tplMsg').textContent='无法载入。请选择本页保存的完整课程模板，不要选择学生作业或复核修改。'}
+ finally{e.target.value=''}
+}
+get('reset').onclick=()=>{
+ install({format:'bb-teacher/7',values:initial,exceptions:[]},false)
+ get('tplMsg').textContent='已恢复默认选项。本轮不会使用上一门课的设置。'
+ course.focus()
+}
+get('reuse').onclick=()=>{
+ const t=snapshot()
+ for(const id of ['course','term','slot','site','scope','targets','extra','lateNote','comments','tone','audience','style','length'])t.values[id]=initial[id]
+ t.exceptions=[]
+ install(t,false)
+ get('tplMsg').textContent='换课已清除身份、项目、反馈和补充说明。请检查保留的通用评分要求、给分方式与逾期规则。'
+ course.focus()
+}
+function updateForm(e){
+ if(e.target.id==='templateFile')return
+ if(!['sampleRaw','sampleTop','sampleLate'].includes(e.target.id))clearApproval()
+ update()
+}
+get('builder').addEventListener('input',updateForm)
+get('builder').addEventListener('change',updateForm)
+for(const id of ['reviewId','lateAction','authMode','approve'])get(id).addEventListener('input',()=>{
+ if(id!=='approve')clearApproval(true)
+ updateSend(configError())
+})
+get('copySend').onclick=()=>{
+ if(!get('copySend').disabled&&get('approve').checked)copyText(get('pSend'),get('copySend'),get('sendStatus'),'已复制。请粘贴到同一批次的原对话。')
+}
+window.addEventListener('pageshow',()=>{clearApproval();update()})
+update()
+
+async function copyText(source,button,notice,success){
+  let copied=false
+  try{await navigator.clipboard.writeText(source.textContent);copied=true}
+  catch{
+    if(source.id==='prompt')get('previewText').open=true
+    const selection=window.getSelection()
+    const range=document.createRange();range.selectNodeContents(source)
+    selection.removeAllRanges();selection.addRange(range)
+    try{copied=document.execCommand('copy')}catch{}
+    if(copied)selection.removeAllRanges()
+  }
+  button.textContent=copied?'已复制 ✓':'请手动复制'
+  notice.textContent=copied?success:'文字已选中。请按 Ctrl+C 或 ⌘C，或长按复制。'
+}
+get('copy').addEventListener('click',()=>copyText(msg,get('copy'),statusBox,
+  '已复制。请到客户端的项目对话中粘贴发送。'))
+get('copyTrial').addEventListener('click',()=>copyText(get('trialText'),get('copyTrial'),get('trialStatus'),
+  '已复制。请在刚解压的项目对话中粘贴发送。'))
+get('copyEmail').addEventListener('click',()=>copyText(get('email'),get('copyEmail'),get('emailStatus'),'邮箱已复制，可以粘贴到邮件的收件人栏。'))
+function embedded(id,type){
+  const src=atob(get(id).textContent.trim())
+  const bytes=new Uint8Array(src.length)
+  for(let i=0;i<src.length;i++)bytes[i]=src.charCodeAt(i)
+  return URL.createObjectURL(new Blob([bytes],{type}))
+}
+get('openSample').href=embedded('exampleData','text/html;charset=utf-8')
+function saveZip(id,name){
+  const url=embedded(id,'application/zip')
+  const a=document.createElement('a')
+  a.href=url;a.download=name
+  document.body.append(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+get('getTrial').addEventListener('click',()=>{
+  saveZip('trialArchive','blackboard-trial.zip')
+  get('skillStatus').textContent='请选择 blackboard-trial.zip 导入。保留完整通用包的解压目录。'
+})
+get('download')?.addEventListener('click',()=>{
+  saveZip('archive','blackboard-grading-v0.7.zip')
+  get('package-note').textContent='如果已下载，请先完整解压，再用客户端打开文件夹。'
+})
+let folded=[]
+window.addEventListener('beforeprint',()=>{
+  folded=[...document.querySelectorAll('details:not([open])')]
+  folded.forEach(d=>d.open=true)
+})
+window.addEventListener('afterprint',()=>{folded.forEach(d=>d.open=false);folded=[]})
+get('print').addEventListener('click',()=>window.print())
+</script>
+</body></html>

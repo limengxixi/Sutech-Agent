@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Blackboard 作业批改助手 · 教师入门 0.7</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<a href="#go" class="skip">跳到开始步骤</a>
+<header class="shell top">
+<div class="logo"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#145c4c"/><path d="M10 9h16M10 14h8M10 20l5.5 5.5 11-11" fill="none" stroke="#f8fbeb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Blackboard<span class="brand"> 批改助手</span></span><small>v0.7</small></div>
+<nav aria-label="页内导航"><a href="#go">开始使用</a><a id="secondLink" href="#review">如何提交</a><a href="#help">常见问题</a><a href="#feedback">更新与反馈</a></nav>
+<button type="button" id="print" class="secondary">打印</button>
+</header>
+<main class="shell">
+<section class="hero">
+<div>
+<span class="eyebrow"><i></i> 教师与助教使用指南</span>
+<h1>选好课程，<br><em id="tagline">按你的规则改。</em></h1>
+<p class="lead"><span id="lineOne">填课程名，选给分方式和学生批注。</span><br class="desktop"><span id="lineTwo">页面替你写好指令，助手准备环境，你来复核。</span></p>
+<div class="action">@@ZIP@@ <a class="jump" href="#go">查看三步指引 <span>↓</span></a></div>
+<p class="note package-line"><span id="package-note">@@NOTE@@</span><a class="small-jump" href="#feedback">更新与反馈 ↓</a></p>
+</div>
+<div class="cover">@@ART@@</div>
+</section>
+<section id="go" class="sheet">
+<div class="row-title"><div><span class="kicker">01</span><h2>用常用客户端打开文件夹</h2></div><span class="hint">任选一个即可</span></div>
+<p>完整解压通用 ZIP，找到能看见 <b>START.md</b> 的那一层。选择你的桌面客户端，登录助手账号，打开这个文件夹。</p>
+<div class="paper-clients"><p><b>Codex</b>　在桌面端打开项目，开始对话。</p><p><b>DeepSeek Harness</b>　在桌面端选择工作区，允许文件和终端工具。</p><p><b>Claude Code</b>　打开项目，或在解压目录启动 Claude Code。</p><p><b>Antigravity</b>　打开工作区，在 Agent 对话里发任务。</p><p><b>WorkBuddy / 豆包工作</b>　兼容性试用。用全新目录按 TRY.md 演练，不登录学校。</p></div>
+<div class="clients" role="group" aria-label="选择常用客户端">
+<button type="button" data-host="codex" aria-pressed="true"><span class="core">C</span>Codex</button>
+<button type="button" data-host="dsh" aria-pressed="false"><span class="core">D</span>DeepSeek Harness</button>
+<button type="button" data-host="claude" aria-pressed="false"><span class="core">C</span>Claude Code</button>
+<button type="button" data-host="agy" aria-pressed="false"><span class="core">A</span>Antigravity</button>
+<button type="button" data-host="workbuddy" aria-pressed="false"><span class="core">W</span>WorkBuddy<span class="pilot-tag">试用</span></button>
+<button type="button" data-host="doubao" aria-pressed="false"><span class="core">豆</span>豆包工作<span class="pilot-tag">试用</span></button>
+</div>
+<div class="tip" aria-live="polite"><span class="pin" aria-hidden="true">↳</span><span id="clientHelp">在 Codex 桌面端打开解压目录作为项目，在该项目里开始对话。无需另装全局技能。</span></div>
+<div id="trial" hidden>
+<div class="row-title"><div><span class="kicker">02</span><h2>用虚构作业试一下</h2></div><span class="hint">无需学校账号</span></div>
+<p>这个客户端还在验证中。请用一份全新解压的通用包，在能操作本机文件的对话里发送下面这句话。首次可能需要授权下载和运行组件。</p>
+<div class="copybox">
+<div><p id="trialText">请读取当前文件夹的 TRY.md，完成 Blackboard 本机兼容性试用。只用虚构作业，生成本地复核稿并测试模拟浏览器。不要访问学校或提交成绩。</p>
+<small id="trialStatus" role="status">无需输入课程名。试用只使用程序自带的虚构材料。</small></div>
+<button class="primary" id="copyTrial" type="button">复制试用指令</button>
+</div>
+<div class="row-title"><div><span class="kicker">03</span><h2>看两项结果</h2></div></div>
+<ol class="steps">
+<li><b>本地评阅</b>通过后，你会拿到 4 份虚构作业的复核稿，其中 1 份标为逾期。</li>
+<li><b>模拟浏览器</b>在后台运行。助手应能在下一次操作时继续访问它，读到 2 个项目及其题面。</li>
+</ol>
+<p class="note">试用到这里结束。即使两项都成功，仍需另行验证学校登录、手写作业识别和成绩录入。遇到问题可前往<a href="#feedback">更新与反馈</a>。</p>
+<details class="optional"><summary>想从客户端的技能菜单试用？</summary>
+<p id="skillHelp"></p>
+<p>这是可选的试用入口。技能包只含一份说明文件，仍需解压并授权完整通用包目录。只导入下面的小包，切勿上传用过的项目目录。</p>
+<div class="optional-action"><button type="button" class="secondary" id="getTrial">下载试用技能 ZIP</button><small role="status" id="skillStatus">已能复制上面的指令时，可跳过这一步。</small></div>
+</details>
+</div>
+<div class="row-title" id="setup"><div><span class="kicker">02</span><h2>生成本次批改指令</h2></div><span class="hint">无需自己写提示词</span></div>
+<p>只填课程全名就能用默认设置。想先看看作业名称，选“只盘点待评项目”。</p>
+<div class="paperConfig">在电子版选择全部或指定作业，填评分要求、给分区间及学生反馈方式。把生成的整段文字复制到客户端。首次建议只试评一批，先看本地稿。</div>
+<div id="builder">
+<div class="fields">
+<label>课程全名<input id="course" maxlength="180" placeholder="例如 自动控制原理（2026 秋）" autocomplete="off"></label>
+<label>这一次想做什么<select id="mode">
+<option value="grade">批改并生成本地复核稿</option><option value="inventory">只盘点待评项目</option><option value="demo">虚构课堂演练</option>
+</select></label>
+</div>
+@@FORM@@
+<div class="copybox" id="generated">
+<div><b id="overview">第一步只生成本地稿</b><small id="promptStatus" role="status">请先填写课程名称。</small></div>
+<button class="primary" id="copy" type="button" disabled>复制批改指令</button></div>
+<details id="previewText"><summary>展开查看生成的完整指令</summary><p id="prompt"></p></details>
+<p class="note">将整段文字发到上面所选客户端的项目对话。表单只在本页生成文字，不会连接学校。请勿填写密码、学生姓名或学号。</p>
+</div>
+<div class="row-title"><div><span class="kicker">03</span><h2>在新窗口登录学校账号</h2></div></div>
+<div class="login">
+<div class="window" aria-label="示意窗口，不是实际登录界面">
+<div class="chrome"><i></i><i></i><i></i><span>学校 Blackboard · 示意图</span></div>
+<div class="windowBody"><div class="course-name" id="picCourse">本学期课程</div><div class="menu-item">我的作业</div><div class="menu-item">评分中心　⌄</div><div class="menu-active">✓　需要评分</div></div>
+</div>
+<div>
+<ol class="steps">
+<li>首次按客户端提示允许本项目必要的运行、文件和下载操作，等待助手自动准备环境。</li>
+<li>在弹出的独立窗口打开学校官网，核对域名后本人登录并完成验证，进入目标课程。</li>
+<li>保持窗口打开，按提示回复“已登录”。在复核稿里查看评分依据、逾期和待处理项。</li>
+</ol>
+<p class="note">不发送密码、Cookie 或验证码。临时窗口与日常浏览器的登录状态相互独立。</p>
+</div>
+</div>
+</section>
+<section id="review" class="sheet grade">
+<div class="row-title"><div><span class="kicker alt">✓</span><h2>我确认后，在哪里提交成绩？</h2></div></div>
+<p>打开助手给出的复核页，点开一份作业，核对原分、拟录分和给学生的文字。需要调整时，修改评语或勾选“暂缓本份”，点“导出复核修改”，把下载的文件交给同一对话，等新稿生成后再看一遍。没有改动可直接用原稿。</p>
+<div id="authorization">
+<p class="note" id="omitTip" hidden>如果只想取消个别评语，请在复核页勾选“这份只交分数”。若想取消本批所有评语，告诉助手“这批改为只交分数，评语全留本地，先给我新稿”。请按新稿确认。</p>
+<label id="authModeBox" hidden>实际复核稿的反馈安排<select id="authMode"><option value="asReviewed">仅提交复核稿中允许随分提交的批注</option><option value="withdraw">已收到全部评语转为本地的新稿，只交分数</option></select></label>
+<div class="fields"><label id="lateAuth">单列复核的迟交作业<select id="lateAction"><option value="skip">先留空，只交其他已确认成绩</option><option value="include">已核实，按稿中原分一并提交</option></select></label>
+<label>复核稿上的版本号（选填）<input id="reviewId" maxlength="8" autocomplete="off" placeholder="例如 6f3a9bc0"></label></div>
+<blockquote id="pSend"></blockquote>
+<div class="actions"><label class="agree"><input id="approve" type="checkbox">我已核对本批成绩和拟提交的反馈</label><button class="secondary" id="copySend" disabled>复制提交指令</button></div>
+<small id="sendStatus" role="status">仅在完成复核后，将这段话发到同一对话。</small>
+</div>
+<p class="paperConfig">只在确认本批复核稿后，回到同一对话明确授权提交委派评分者成绩。学生反馈须另行写明。默认不操作核对或最终成绩。</p>
+<div class="flow" aria-label="成绩操作范围"><div><b>本地复核稿</b><small>默认到这里</small></div><span>→</span><div><b>评分者成绩</b><small>仅按本批授权提交</small></div><span>‖</span><div><b>核对与最终发布</b><small>由课程负责人另行处理</small></div></div>
+<p class="note">同一尝试已批过就跳过，不重复补写评语。没有委派评分入口的课程只保留本地稿。反馈写在“给学习者的反馈”，不写教师备注。学生何时能看到，还取决于最终核对人和课程设置。<a href="https://help.anthology.com/blackboard/instructor/en/original-course-view/assignments/grade-assignments/delegated-grading.html" target="_blank" rel="noreferrer">查看 Blackboard 委派评分说明 ↗</a></p>
+</section>
+<section id="help" class="questions">
+<h2>开始前，你可能还想知道</h2>
+<details open><summary>所有客户端和课程都可以直接用吗？</summary><p>助手需要能在本机读写文件、执行命令并保持独立窗口。WorkBuddy 和豆包工作先用虚构作业试用。普通网页版聊天不能单独运行。学校端面向 Blackboard Learn Original 中文教师端，应能看到“我的作业”“需要评分”和“完整成绩中心”。Ultra、其他平台和深度定制页面需要单独适配。</p></details>
+<details><summary>我需要装 Python、Node 或另配 API 密钥吗？</summary><p>助手会在项目内自动准备依赖，不改系统环境变量。首次 Windows x64 下载约 96 MB，后续复用缓存。优先使用本机 Chrome 或 Edge。如缺少浏览器，可能还要下载专用浏览器。macOS 和 Linux 有独立启动入口。客户端本身仍需可用账号、模型和相应额度。整个流程不要求再购买或登录另一家助手。</p></details>
+<details><summary>为什么助手看不到我已经登录的标签页？</summary><p>通用模式用独立窗口，不能继承普通浏览器里的登录。如果助手没启动，确认你打开的是包含 START.md 的整个文件夹，再说“请读 START.md，自动准备环境并继续”。若学校或单位不允许下载和运行相关程序，请联系管理员，或先在允许的环境演练。</p></details>
+<details><summary>怎么换老师、换班，或给同事一份？</summary><p>先说“结束当前批次并关闭临时窗口”。同一教师可继续给出另一门课的全名。换教师时各自解压原始包到不同用户目录，登录自己的账号，重新确认本班评分要求。转发原始 ZIP，别转发用过的目录。如果原包已丢失，可以让助手生成干净分享包。</p></details>
+<details><summary>学生材料会发到哪里？</summary><p>解析、缓存和复核稿在本机。当前客户端的模型会看到评阅所需的文字片段或图片，手写页等可能含有个人信息。使用前确认学校允许该处理方式。不要把学生名单、成绩文件或个人工作目录放进分享包。无法辨认的作答会单列复核。</p></details>
+<details><summary>哪些部分已经实际验证？</summary><p>Windows x64 上用虚构作业验证表单、评分和模拟提交。学校评分页只读核对过学生反馈入口，未对真实学生试写。Ubuntu x86-64（WSL）测过安装和本地回放。macOS、ARM、WorkBuddy 和豆包工作尚未实测。试用见 TRY.md，常规课程流程见 START.md。</p>
+<p class="links"><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noreferrer">Codex</a><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.zh.md" target="_blank" rel="noreferrer">DeepSeek Harness</a><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noreferrer">Claude Code</a><a href="https://antigravity.google/docs/customization-discovery/" target="_blank" rel="noreferrer">Antigravity</a><a href="https://wb.tencentbuddy.com/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Project" target="_blank" rel="noreferrer">WorkBuddy</a><a href="https://www.feishu.cn/content/article/7677519271848610746" target="_blank" rel="noreferrer">豆包工作</a></p></details>
+</section>
+<section id="feedback" aria-labelledby="feedbackTitle">
+<div class="contact-copy"><h2 id="feedbackTitle">更新与反馈</h2>
+<p>想获取新版、反馈问题或提出建议，欢迎来信。</p>
+<div class="mail-line"><a id="email" href="mailto:limeng1140310807@outlook.com?subject=Blackboard%20v0.7%20%E6%9B%B4%E6%96%B0%E4%B8%8E%E5%8F%8D%E9%A6%88">limeng1140310807@outlook.com</a>
+<button class="secondary" type="button" id="copyEmail">复制邮箱</button></div>
+<small role="status" id="emailStatus">点邮箱可打开邮件应用，也可以复制地址。</small></div>
+<div class="privacy"><b>反馈问题时</b><p>请注明助手版本、所用客户端、操作系统和出错步骤。请勿发送学生姓名、学号、成绩、作业原件或登录信息。</p></div>
+</section>
+</main>
+<footer class="shell"><span>Blackboard 教师批改助手　·　v0.7　·　2026 年 12 月 18 日更新</span><a href="#go">返回步骤 ↑</a></footer>
+@@DATA@@
+<script>@@JS@@</script>
+</body></html>
